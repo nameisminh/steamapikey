@@ -49,6 +49,7 @@ self.addEventListener('fetch', (e) => {
   if (req.destination === 'audio' || req.destination === 'video' || /\.(mp3|mp4|webm|ogg|m4a|wav)$/i.test(url.pathname)) return;
   if (url.origin === self.location.origin) {
     if (url.pathname.endsWith('/sw.js')) return;
+    if (url.pathname.startsWith('/api/')) return;           /* API (góc bí mật...): không bao giờ lưu cache */
     if (req.mode === 'navigate') { e.respondWith(navigate(req)); return; }
     if (/\/music\/(tracks\.js|[^/]+\.lrc)$/i.test(url.pathname)) { e.respondWith(netFirst(req)); return; }
     e.respondWith(swr(e, req));
