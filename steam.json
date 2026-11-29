@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29T04:51:59.205Z",
+  "updated": "2026-11-29T14:49:58.826Z",
   "name": "ming",
   "avatar": "https://avatars.steamstatic.com/7d8c1937b7bf439198974eae0be807f4ea8cc2ac_full.jpg",
   "url": "https://steamcommunity.com/profiles/76561199474355109/",
@@ -7,11 +7,11 @@
   "games": 108,
   "badges": 7,
   "achievements": 6468,
-  "hours2w": 210.8,
+  "hours2w": 207.1,
   "recent": [
     {
       "n": "ShareX",
-      "h": 2092,
+      "h": 2101,
       "id": 400040
     },
     {
@@ -23,11 +23,6 @@
       "n": "Wallpaper Engine",
       "h": 6.7,
       "id": 431960
-    },
-    {
-      "n": "ELDEN RING",
-      "h": 8.8,
-      "id": 1245620
     }
   ]
 }
