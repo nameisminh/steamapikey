@@ -10046,7 +10046,7 @@ function bmCheck(p){
   bmBusy=true;var w=out(L('đang kiểm tra…','checking…'),'dim');
   bmApi({a:'login',pw:p}).then(function(j){
     bmBusy=false;w.remove();
-    if(j.ok)bmOpen(j.notes||'');
+    if(j.ok)bmOpen(j.notes||'',j.files||[]);
     else if(j.status===401)out(L('sai mật khẩu. Còn ','wrong password. ')+(j.left||0)+L(' lần thử.',' tries left.'),'er');
     else if(j.status===429)out(L('gõ sai nhiều quá, đã khoá. Thử lại sau ','too many wrong tries, locked. Try again in ')+bmWait(j.wait||60)+'.','er');
     else if(j.status===503)out(L('góc bí mật chưa được cài trên máy chủ.','the secret corner is not set up on the server yet.'),'er');
@@ -10055,11 +10055,92 @@ function bmCheck(p){
   },function(){bmBusy=false;w.remove();out(L('không kết nối được máy chủ.','cannot reach the server.'),'er')});
   p=null;
 }
-function bmOpen(notes){
+function bmSize(b){return b>=1048576?(b/1048576).toFixed(1)+' MB':b>=1024?Math.round(b/1024)+' KB':b+' B'}
+function bmBtn(txt,fn){var b=el('button',null,txt);b.type='button';b.style.cssText='margin-left:.5rem;padding:0 .4rem;border:1px solid var(--line-hi);border-radius:.35rem;background:transparent;color:var(--acc);font:inherit;font-size:.85em;cursor:pointer';b.addEventListener('click',fn);return b}
+/* lấy nội dung một file bí mật (máy chủ luôn trả dạng tải về) */
+function bmGet(id){
+  return fetch('/api/bimat',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({a:'get',id:id})})
+    .then(function(r){if(!r.ok)throw r.status;return r.arrayBuffer()});
+}
+/* khu file: tải lên (nút, kéo thả, dán Ctrl+V), xem ảnh/video/nhạc/chữ, tải về, xoá */
+function bmFiles(box,files,st,expired){
+  var MAX=20*1024*1024,bar=el('div'),inp=document.createElement('input'),list=el('div');
+  inp.type='file';inp.multiple=true;inp.hidden=true;
+  bar.style.cssText='margin:.6rem 0 .3rem';
+  bar.appendChild(el('b','ok',L('File bí mật','Secret files')));
+  bar.appendChild(bmBtn(L('+ tải file lên','+ upload'),function(){inp.click()}));
+  bar.appendChild(el('span','dim',L('  (hoặc kéo thả / dán Ctrl+V, tối đa 20 MB mỗi file)','  (or drag & drop / paste, max 20 MB each)')));
+  box.appendChild(bar);box.appendChild(inp);box.appendChild(list);
+  function render(){
+    list.textContent='';
+    if(!files.length){list.appendChild(el('div','dim',L('chưa có file nào.','no files yet.')));return}
+    files.forEach(function(f){
+      var row=el('div'),view=el('div');row.style.cssText='padding:.25rem 0;border-top:1px dashed var(--line);word-break:break-all';
+      row.appendChild(document.createTextNode(f.name+'  '));
+      row.appendChild(el('span','dim',bmSize(f.size)+' · '+new Date(f.time).toLocaleDateString(en()?'en-GB':'vi-VN')));
+      var media=/^(image|video|audio)\//.test(f.type)&&!/svg/.test(f.type),text=/^text\/|json|xml|javascript/.test(f.type)||/\.(txt|md|csv|log|json)$/i.test(f.name);
+      if(media||text)row.appendChild(bmBtn(L('xem','view'),function(){
+        if(view.firstChild){view.textContent='';return}
+        view.textContent=L('đang tải…','loading…');
+        bmGet(f.id).then(function(buf){
+          view.textContent='';
+          if(media){
+            var u=URL.createObjectURL(new Blob([buf],{type:f.type})),k=f.type.split('/')[0],m=document.createElement(k==='image'?'img':k);
+            m.src=u;if(k!=='image')m.controls=true;m.style.cssText='display:block;max-width:100%;max-height:22rem;margin:.3rem 0;border-radius:.4rem';view.appendChild(m);
+          }else{
+            var p=el('pre',null,new TextDecoder().decode(buf.slice(0,50000)));p.style.cssText='white-space:pre-wrap;max-height:18rem;overflow:auto;margin:.3rem 0;padding:.4rem;border:1px solid var(--line);border-radius:.4rem';view.appendChild(p);
+          }
+        },function(s){view.textContent=s===401?L('hết phiên, gõ bimat để mở lại.','session expired.'):L('không tải được.','could not load.');if(s===401)expired()});
+      }));
+      row.appendChild(bmBtn(L('tải về','download'),function(){
+        st.textContent=L('đang tải ','downloading ')+f.name+'…';
+        bmGet(f.id).then(function(buf){
+          /* tải dạng octet-stream để trình duyệt không mở/chạy file */
+          var a=document.createElement('a'),u=URL.createObjectURL(new Blob([buf],{type:'application/octet-stream'}));
+          a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},5000);
+          st.textContent=L('đã tải ','downloaded ')+f.name;
+        },function(s){st.textContent=s===401?L('hết phiên, gõ bimat để mở lại.','session expired.'):L('không tải được.','could not download.');if(s===401)expired()});
+      }));
+      row.appendChild(bmBtn(L('xoá','delete'),function(){
+        if(!confirm(L('Xoá vĩnh viễn "','Permanently delete "')+f.name+'"?'))return;
+        bmApi({a:'del',id:f.id}).then(function(j){
+          if(j.ok){files=files.filter(function(x){return x.id!==f.id});render();st.textContent=L('đã xoá ','deleted ')+f.name}
+          else if(j.status===401)expired();else st.textContent=L('xoá không được.','could not delete.');
+        });
+      }));
+      row.appendChild(view);list.appendChild(row);
+    });
+  }
+  function upload(fl){
+    fl=Array.prototype.slice.call(fl||[]);if(!fl.length)return;
+    (function next(i){
+      if(i>=fl.length){render();return}
+      var f=fl[i],name=f.name||('dan-'+Date.now()+'.'+((f.type.split('/')[1]||'bin').replace(/[^a-z0-9]/g,'')));
+      if(f.size>MAX){st.textContent=name+L(': quá 20 MB, bỏ qua.',': over 20 MB, skipped.');next(i+1);return}
+      st.textContent=L('đang tải lên ','uploading ')+name+' ('+(i+1)+'/'+fl.length+')…';
+      fetch('/api/bimat?a=upload',{method:'POST',credentials:'same-origin',cache:'no-store',body:f,
+        headers:{'Content-Type':f.type||'application/octet-stream','X-Bimat':'1','X-File-Name':encodeURIComponent(name)}})
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){j.status=r.status;return j})})
+        .then(function(j){
+          if(j.ok){files.unshift(j.file);st.textContent=L('đã lưu ','saved ')+name+' ✓';render();next(i+1)}
+          else if(j.status===401)expired();
+          else{st.textContent=name+L(': tải lên không được.',': upload failed.');next(i+1)}
+        },function(){st.textContent=L('mất kết nối, chưa tải lên.','offline, not uploaded.')});
+    })(0);
+  }
+  inp.addEventListener('change',function(){upload(inp.files);inp.value=''});
+  box.addEventListener('dragover',function(e){e.preventDefault();box.style.outline='1px dashed var(--acc)'});
+  box.addEventListener('dragleave',function(){box.style.outline=''});
+  box.addEventListener('drop',function(e){e.preventDefault();box.style.outline='';upload(e.dataTransfer&&e.dataTransfer.files)});
+  box.addEventListener('paste',function(e){var fs=e.clipboardData&&e.clipboardData.files;if(fs&&fs.length){e.preventDefault();upload(fs)}});
+  render();
+}
+function bmOpen(notes,files){
   bmOn=true;
   out(L('✓ đã mở khoá góc bí mật','✓ secret corner unlocked'),'ok');
-  out(L('Ghi chú lưu trên máy chủ, ai biết mật khẩu cũng thấy. Tự khoá lại sau 1 giờ.','Notes are kept on the server, anyone with the password sees them. Locks again after 1 hour.'),'dim');
-  var d=line(),t=document.createElement('textarea'),st=out('','dim'),tm=0;
+  out(L('Ghi chú và file lưu vĩnh viễn trên máy chủ, ai biết mật khẩu cũng thấy. Tự khoá lại sau 1 giờ.','Notes and files are kept on the server for good, anyone with the password sees them. Locks again after 1 hour.'),'dim');
+  var d=line('bmbox'),t=document.createElement('textarea'),st=out('','dim'),tm=0;
+  d.tabIndex=-1;d.style.outline='none';
   t.rows=5;t.spellcheck=false;t.maxLength=20000;t.placeholder=L('ghi gì đó bí mật…','write something secret…');
   t.style.cssText='width:100%;box-sizing:border-box;margin:.4rem 0;padding:.5rem;border:1px solid var(--line-hi);border-radius:.5rem;background:transparent;color:var(--text);font:inherit;resize:vertical';
   t.value=notes;
@@ -10069,12 +10150,14 @@ function bmOpen(notes){
     st.textContent=L('đang lưu…','saving…');
     bmApi({a:'save',notes:t.value}).then(function(j){
       if(j.ok){st.textContent=L('đã lưu ✓','saved ✓');try{localStorage.removeItem('ming-bimat-notes')}catch(e){}}
-      else if(j.status===401){st.textContent=L('hết phiên, gõ bimat để mở lại.','session expired, type bimat to unlock again.');t.disabled=true;bmOn=false}
+      else if(j.status===401)expired();
       else st.textContent=L('lưu không được.','could not save.');
     },function(){st.textContent=L('mất kết nối, chưa lưu.','offline, not saved.')});
   }
+  function expired(){st.textContent=L('hết phiên, gõ bimat để mở lại.','session expired, type bimat to unlock again.');t.disabled=true;bmOn=false;d.style.opacity='.5';d.style.pointerEvents='none'}
   t.addEventListener('input',function(){clearTimeout(tm);st.textContent='…';tm=setTimeout(save,800)});
   d.appendChild(t);
+  bmFiles(d,files||[],st,expired);
   out(L('gõ clear để khoá và đóng lại.','type clear to lock and close it.'),'dim');
 }
 /* clear: nếu đang mở góc bí mật thì đăng xuất luôn */
@@ -10136,7 +10219,7 @@ if(tin&&tcmd&&tout){
     else if(e.key==='l'&&e.ctrlKey){e.preventDefault();CMDS.clear()}
   });
   /* bấm vào khung terminal là gõ được ngay */
-  var tio=$('tio');if(tio)tio.addEventListener('click',function(e){if(!e.target.closest('a')&&window.getSelection&&!String(window.getSelection()))tcmd.focus({preventScroll:true})});
+  var tio=$('tio');if(tio)tio.addEventListener('click',function(e){if(!e.target.closest('a,button,textarea,input,.bmbox')&&window.getSelection&&!String(window.getSelection()))tcmd.focus({preventScroll:true})});
 }
 })()}catch(e){console.error("[terminal]",e)}
 
