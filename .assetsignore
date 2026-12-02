@@ -10,6 +10,9 @@ node_modules/
 .wrangler/
 .git/
 .github/
+# công cụ thiết kế (Impeccable) và cấu hình Claude Code: chỉ dùng khi làm trang, không cần trên web
+.claude/
+.impeccable/
 _opt/
 backup/
 tools/
