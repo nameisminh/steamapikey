@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T00:00:00Z",
+  "title": "Design System: Ming",
+  "extensions": {
+    "colorMeta": {
+      "void-black": { "role": "neutral", "displayName": "Void Black", "canonical": "#000", "tonalRamp": ["#000000", "#0c0c0c", "#161616", "#232323", "#4a4a4a", "#8f8f8f", "#d9d9d9", "#f5f5f5"] },
+      "ink-card": { "role": "neutral", "displayName": "Ink Card", "canonical": "#0c0c0c" },
+      "ink-card-raised": { "role": "neutral", "displayName": "Ink Card Raised", "canonical": "#161616" },
+      "hairline": { "role": "neutral", "displayName": "Hairline", "canonical": "#232323" },
+      "hairline-bright": { "role": "neutral", "displayName": "Hairline Bright", "canonical": "#4a4a4a" },
+      "chalk-text": { "role": "neutral", "displayName": "Chalk Text", "canonical": "#f5f5f5" },
+      "ash-muted": { "role": "neutral", "displayName": "Ash Muted", "canonical": "#8f8f8f" },
+      "signal-white": { "role": "primary", "displayName": "Signal White", "canonical": "#fff" },
+      "pressed-silver": { "role": "primary", "displayName": "Pressed Silver", "canonical": "#d9d9d9" },
+      "phosphor-green": { "role": "primary", "displayName": "Phosphor Green", "canonical": "#8bf0a8", "tonalRamp": ["#0b2a15", "#124a24", "#17803f", "#2fb35f", "#5bd884", "#8bf0a8", "#b8f7ca", "#e3fcea"] },
+      "paper-light": { "role": "neutral", "displayName": "Paper Light", "canonical": "#fafafa" },
+      "paper-card-light": { "role": "neutral", "displayName": "Paper Card", "canonical": "#fff" },
+      "paper-card-raised-light": { "role": "neutral", "displayName": "Paper Card Raised", "canonical": "#efefef" },
+      "hairline-light": { "role": "neutral", "displayName": "Hairline (light)", "canonical": "#e3e3e3" },
+      "hairline-bright-light": { "role": "neutral", "displayName": "Hairline Bright (light)", "canonical": "#b9b9b9" },
+      "ink-text-light": { "role": "neutral", "displayName": "Ink Text", "canonical": "#0a0a0a" },
+      "graphite-muted-light": { "role": "neutral", "displayName": "Graphite Muted", "canonical": "#6a6a6a" },
+      "forest-green-light": { "role": "primary", "displayName": "Forest Green (light accent)", "canonical": "#17803f" },
+      "spectrum-coral": { "role": "tertiary", "displayName": "Spectrum Coral", "canonical": "#ff5f6d" },
+      "spectrum-amber": { "role": "tertiary", "displayName": "Spectrum Amber", "canonical": "#ffc371" },
+      "spectrum-mint": { "role": "tertiary", "displayName": "Spectrum Mint", "canonical": "#8bf0a8" },
+      "spectrum-sky": { "role": "tertiary", "displayName": "Spectrum Sky", "canonical": "#4fd1ff" },
+      "spectrum-violet": { "role": "tertiary", "displayName": "Spectrum Violet", "canonical": "#a78bfa" },
+      "spectrum-orchid": { "role": "tertiary", "displayName": "Spectrum Orchid", "canonical": "#ff7ad9" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero h1 greeting only; spectrum gradient text." },
+      "headline": { "displayName": "Headline", "purpose": "Group headers (Về Ming, Sở thích, Chơi và xem, Nhật ký, Cuối trang)." },
+      "section": { "displayName": "Section", "purpose": "h2 inside each section, under an outlined two-digit counter." },
+      "title": { "displayName": "Title", "purpose": "Card titles and stat numbers." },
+      "body": { "displayName": "Body", "purpose": "Paragraphs and leads; leads cap at ~36rem." },
+      "label": { "displayName": "Label", "purpose": "Mono timestamps, kickers, terminal heads, language switch." }
+    },
+    "shadows": [
+      { "name": "panel-lift", "value": "0 24px 60px -24px rgba(var(--fx),.08)", "purpose": "Terminal panels." },
+      { "name": "portrait-glow", "value": "0 30px 70px -30px rgba(var(--fx),.14)", "purpose": "Profile photo." },
+      { "name": "button-glow", "value": "inset 0 1px 0 rgba(255,255,255,.35), 0 10px 24px -12px rgba(var(--fx),.55)", "purpose": "Primary buttons at rest." },
+      { "name": "accent-glow", "value": "0 12px 30px -16px var(--acc)", "purpose": "Hovered glass buttons and toggles." },
+      { "name": "card-stack", "value": "0 14px 30px -14px rgba(0,0,0,.7)", "purpose": "Fanned game cards." }
+    ],
+    "motion": [
+      { "name": "ease-pop", "value": "cubic-bezier(.2,.9,.3,1.25)", "purpose": "Springy press/scale on buttons and toggles." },
+      { "name": "ease-out-soft", "value": "cubic-bezier(.2,.7,.2,1)", "purpose": "Card fan, image zoom, reveals." },
+      { "name": "press", "value": "scale .96 over 80ms", "purpose": "Active state on buttons, toggles, chips." },
+      { "name": "spectrum-flow", "value": "background-position cycle, 5–10s linear infinite", "purpose": "Gradient text on h1, h2, brand, active nav." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "40rem" },
+      { "name": "md", "value": "48rem" },
+      { "name": "lg", "value": "68rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action: pill, foreground-colored gradient fill, springy press.",
+      "html": "<button class=\"ds-btn-primary\">Liên hệ</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:2.7rem;border-radius:999px;padding:.62rem 1.3rem;border:1px solid transparent;background:linear-gradient(180deg,#fff 0%,rgba(255,255,255,.84) 100%);color:#000;font:600 .92rem 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 24px -12px rgba(255,255,255,.55);transition:scale .35s cubic-bezier(.2,.9,.3,1.25),box-shadow .3s,background .3s}.ds-btn-primary:hover{background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.78) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 4px rgba(255,255,255,.1),0 14px 30px -12px rgba(255,255,255,.6)}.ds-btn-primary:focus-visible{outline:2px solid #8bf0a8;outline-offset:3px}.ds-btn-primary:active{scale:.96;transition-duration:.08s}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action: frosted glass pill with green glow on hover.",
+      "html": "<button class=\"ds-btn-line\">Xem thêm</button>",
+      "css": ".ds-btn-line{display:inline-flex;align-items:center;justify-content:center;min-height:2.7rem;border-radius:999px;padding:.62rem 1.3rem;background:rgba(255,255,255,.055);color:#f5f5f5;border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(12px) saturate(150%);backdrop-filter:blur(12px) saturate(150%);font:600 .92rem 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:scale .35s cubic-bezier(.2,.9,.3,1.25),box-shadow .3s,background .3s,border-color .3s}.ds-btn-line:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 30px -16px #8bf0a8,0 0 0 3px rgba(255,255,255,.04)}.ds-btn-line:focus-visible{outline:2px solid #8bf0a8;outline-offset:3px}.ds-btn-line:active{scale:.96;transition-duration:.08s}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Near-black card with hairline border; lifts on hover.",
+      "html": "<article class=\"ds-card\"><small>// dự án</small><h3>Việt hoá game</h3><p>Những bản dịch tôi đang làm.</p></article>",
+      "css": ".ds-card{padding:1.4rem;border:1px solid #232323;border-radius:1rem;background:#0c0c0c;color:#f5f5f5;font-family:'Be Vietnam Pro',system-ui,sans-serif;transition:border-color .25s,transform .25s;max-width:20rem}.ds-card:hover{border-color:#4a4a4a;transform:translateY(-3px)}.ds-card small{display:block;margin-bottom:.6rem;font:400 .78rem 'JetBrains Mono',monospace;color:#8f8f8f}.ds-card h3{margin:0 0 .35rem;font:600 1.15rem 'Bricolage Grotesque','Be Vietnam Pro',sans-serif}.ds-card p{margin:0;color:#8f8f8f;font-size:.95rem;line-height:1.75}"
+    },
+    {
+      "name": "Terminal Panel",
+      "kind": "custom",
+      "refersTo": "card",
+      "description": "Signature component: mono header strip with dots over a pre block and blinking caret.",
+      "html": "<div class=\"ds-term\"><div class=\"ds-term-head\"><i></i><i></i><i></i><span>ming.sh</span></div><pre><span class=\"ds-c\">$</span> whoami\nming<span class=\"ds-caret\"></span></pre></div>",
+      "css": ".ds-term{border:1px solid #232323;border-radius:1rem;background:#0c0c0c;color:#f5f5f5;overflow:hidden;box-shadow:0 24px 60px -24px rgba(255,255,255,.08);max-width:24rem}.ds-term-head{display:flex;align-items:center;gap:.4rem;padding:.7rem 1rem;border-bottom:1px solid #232323;font:400 .75rem 'JetBrains Mono',monospace;color:#8f8f8f}.ds-term-head i{width:.6rem;height:.6rem;border-radius:50%;background:#4a4a4a}.ds-term-head span{margin-left:.5rem}.ds-term pre{margin:0;padding:1.1rem 1.1rem 1.3rem;font:400 .85rem/1.9 'JetBrains Mono',monospace}.ds-c{color:#8f8f8f}.ds-caret{display:inline-block;width:.5rem;height:1em;vertical-align:-.15em;background:#f5f5f5;animation:ds-blink 1.1s steps(1) infinite}@keyframes ds-blink{50%{opacity:0}}@media (prefers-reduced-motion:reduce){.ds-caret{animation:none}}"
+    },
+    {
+      "name": "Pill",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Small outlined status/meta tag.",
+      "html": "<span class=\"ds-pill\">Đang chơi</span>",
+      "css": ".ds-pill{display:inline-block;padding:.1rem .6rem;border:1px solid #4a4a4a;border-radius:999px;font:400 .75rem 'Be Vietnam Pro',sans-serif;color:#8f8f8f}"
+    },
+    {
+      "name": "Round Toggle",
+      "kind": "button",
+      "refersTo": "toggle-round",
+      "description": "2.4rem glass circle in the top bar for theme, color, motion controls.",
+      "html": "<button class=\"ds-tgl\" aria-label=\"Đổi màu\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M2 12h2M20 12h2\"/></svg></button>",
+      "css": ".ds-tgl{width:2.4rem;height:2.4rem;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.055);color:#f5f5f5;display:grid;place-items:center;cursor:pointer;padding:0;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:scale .3s cubic-bezier(.2,.9,.3,1.25),border-color .2s,background .2s,box-shadow .2s}.ds-tgl:hover{border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.11);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px -12px #8bf0a8}.ds-tgl:focus-visible{outline:2px solid #8bf0a8;outline-offset:3px}.ds-tgl:active{scale:.96}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Sticky bar: brand mark, muted links, active link in spectrum text.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><i>M</i><b>Ming</b></a><a href=\"#\" class=\"on\">Về Ming</a><a href=\"#\">Sở thích</a><a href=\"#\">Nhật ký</a></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:1.2rem;padding:.7rem 1.25rem;border-bottom:1px solid #232323;background:rgba(0,0,0,.93);font:400 .9rem 'Be Vietnam Pro',sans-serif}.ds-nav a{color:#8f8f8f;text-decoration:none;transition:color .2s}.ds-nav a:hover{color:#fff}.ds-nav a:focus-visible{outline:2px solid #8bf0a8;outline-offset:3px;border-radius:6px}.ds-nav a.on{background:linear-gradient(90deg,#ff5f6d,#ffc371,#8bf0a8,#4fd1ff,#a78bfa,#ff7ad9);-webkit-background-clip:text;background-clip:text;color:transparent}.ds-brand{display:flex;align-items:center;gap:.6rem;margin-right:auto}.ds-brand i{width:1.8rem;height:1.8rem;border-radius:.5rem;background:#fff;color:#000;display:grid;place-items:center;font:700 .95rem 'Be Vietnam Pro',sans-serif;font-style:normal}.ds-brand b{color:#f5f5f5;font-weight:700;font-size:1.05rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Terminal",
+    "overview": "Ming's page is a terminal screen late at night. The ground is true black, the type is chalk-white, and everything else is built from hairlines, monospace labels with a `// ` prefix, a blinking caret and animated ASCII art. Structure comes from thin 1px borders on near-black cards, not from colored surfaces. Light mode is the same terminal printed on paper: off-white ground, ink text, the same hairline logic.\n\nColor never fills an area. It arrives as light: a slowly flowing six-hue spectrum clipped into headline text, a phosphor-green accent on eyebrows and active chips, and colored glows behind hovered buttons. Visitors can turn the spectrum off (`data-color=\"off\"`) and the page stays complete in pure monochrome.\n\nThe page is playful and dense with toys: bouncing buttons, frosted-glass controls, reveal-on-scroll, a fanned hand of game cards. That energy level is intentional and new work should match it, not tone it down. All motion has an off switch (`data-motion=\"off\"` and `prefers-reduced-motion`), and every animated element has a static fallback.",
+    "keyCharacteristics": [
+      "True black (light: off-white) ground, near-black cards, 1px hairlines for structure.",
+      "Heavy display type (800 weight, tight negative tracking) in Bricolage Grotesque and Be Vietnam Pro.",
+      "Monospace (JetBrains Mono) for metadata, timestamps, terminal panels and `// ` eyebrows.",
+      "Color only as light on text, glows and small accents, never as a filled background.",
+      "Pill-shaped controls, soft 1rem cards, frosted-glass secondary buttons.",
+      "Lively, springy motion that can always be switched off."
+    ],
+    "rules": [
+      { "name": "The Light-Not-Paint Rule", "body": "Color appears as light (text gradients, glows, small accents), never as a filled background, colored section or large gradient panel. Large surfaces stay black/white and their card neutrals.", "section": "colors" },
+      { "name": "The Spectrum Kill-Switch Rule", "body": "Every use of the spectrum must sit behind `:root:not([data-color=\"off\"])` and leave a correct monochrome fallback underneath.", "section": "colors" },
+      { "name": "The Heavy-Head Rule", "body": "Headings are 800 weight with negative tracking (-0.02em to -0.05em). Never a light or regular-weight heading.", "section": "typography" },
+      { "name": "The Outline Echo Rule", "body": "Oversized decorative type (section counters, the footer \"Ming\", quote marks, the mega word) is transparent with a 1px `hairline-bright` stroke, never filled.", "section": "typography" },
+      { "name": "The Flat-At-Rest Rule", "body": "Cards are flat at rest; they lift (translateY(-3px)) and brighten their border on hover rather than carrying a resting shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep the ground true black (#000) in dark mode and #fafafa in light mode, and build structure with 1px hairlines.",
+      "Do put color only into text gradients, glows and small accents, behind the `data-color` switch.",
+      "Do use 800-weight headings with negative tracking and mono labels for metadata, from the existing three families (Bricolage Grotesque, Be Vietnam Pro, JetBrains Mono).",
+      "Do make every new control a pill and every new container a 1rem-radius card.",
+      "Do match the current motion energy (springy presses, reveals, playful icon moves) and give every animation a `data-motion=\"off\"` / reduced-motion fallback.",
+      "Do define colors through the theme variables (`--bg`, `--card`, `--line`, `--text`, `--muted`, `--white`, `--fx`) so light mode works for free."
+    ],
+    "donts": [
+      "Don't use large colored backgrounds or big gradient panels; surfaces stay black/white and card neutrals.",
+      "Don't fill oversized decorative type; it stays an outline stroke.",
+      "Don't hardcode dark-only colors that break in light mode."
+    ]
+  }
+}
