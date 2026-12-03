@@ -628,7 +628,7 @@ async function __wbg_init_once(module_or_path) {
     }
 
     if (module_or_path === undefined) {
-        module_or_path = new URL('aula_web_bg.wasm', import.meta.url);
+        module_or_path = new URL('aula_web_bg.wasm?v=7601c03f8a', import.meta.url);
     }
     const imports = __wbg_get_imports();
 

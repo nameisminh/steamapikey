@@ -1,9 +1,9 @@
 // AULA F108Pro Studio – web app. Logic giao thức nằm trong Rust (crates/aula-web → web/pkg).
 import init, {
   AnimBuilder, buildPackets, builtinPresets, f108Protocol, GifJob, keyAnimFromGif, layoutJson, parseProtocol, perkeyPackets, resolvePreset,
-} from "./pkg/aula_web.js";
-import { Keyboard } from "./hid.js";
-import { createBoard, drawMini, hexToRgb } from "./board.js";
+} from "./pkg/aula_web.js?v=7601c03f8a";
+import { Keyboard } from "./hid.js?v=7601c03f8a";
+import { createBoard, drawMini, hexToRgb } from "./board.js?v=7601c03f8a";
 
 await init();
 
