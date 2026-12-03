@@ -4992,13 +4992,13 @@ setInterval(function(){if(!document.hidden&&tab==='hd')tick()},1000);
 .kbc[aria-pressed="true"]{color:var(--text);border-color:var(--acc,#8bf0a8);background:rgba(var(--fx),.06)}
 </style>
 <script>/* Nút "Tải về" Mèo Gõ Phím: hỏi GitHub bản phát hành mới nhất rồi trỏ thẳng tới file .zip, kèm số phiên bản và dung lượng thật.
-   App ra bản mới là nút tự theo, không phải sửa trang. Lưu kết quả 6 giờ (GitHub chỉ cho 60 lần hỏi/giờ mỗi máy); hỏi lỗi thì nút vẫn mở trang Releases mới nhất. */
+   App ra bản mới là nút tự theo, không phải sửa trang. Lưu kết quả 10 phút (GitHub chỉ cho 60 lần hỏi/giờ mỗi máy; quá 10 phút thì hiện bản đã lưu trước rồi hỏi lại ngầm); hỏi lỗi thì nút vẫn mở trang Releases mới nhất. */
 (function(){var a=document.getElementById('mgdl'),sz=document.getElementById('mgsize');if(!a)return;
 var K='mgrel',API='https://api.github.com/repos/nameisminh/typingkeyboardtracking/releases/latest';
 function kb(n){return n>=1048576?(n/1048576).toFixed(1).replace('.0','')+' MB':Math.round(n/1024)+' KB'}
 function apply(r){if(!r||!r.url)return;a.href=r.url;a.setAttribute('download','');a.title=r.name+' · '+r.ver;if(sz&&r.size)sz.textContent=kb(r.size)+' · '+r.ver}
 var c=null;try{c=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
-if(c)apply(c);if(c&&Date.now()-c.at<216e5)return;
+if(c)apply(c);if(c&&Date.now()-c.at<6e5)return;
 function go(){if(!window.fetch)return;fetch(API,{headers:{Accept:'application/vnd.github+json'}}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){
  var as=(j.assets||[]).filter(function(s){return/windows\.zip$/i.test(s.name)})[0]||(j.assets||[]).filter(function(s){return/\.(zip|exe)$/i.test(s.name)})[0];if(!as)return;
  var r={url:as.browser_download_url,name:as.name,size:as.size,ver:j.tag_name||'',at:Date.now()};apply(r);try{localStorage.setItem(K,JSON.stringify(r))}catch(e){}}).catch(function(){})}

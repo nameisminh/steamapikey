@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "description": "Chỉ gọi Pages Functions ở /api và các đường dẫn cần giấu (xem functions/_middleware.js); mọi file khác phục vụ thẳng, không qua Functions.",
+  "include": [
+    "/api/*",
+    "/.claude/*",
+    "/.impeccable/*",
+    "/.github/*",
+    "/.wrangler/*",
+    "/backup/*",
+    "/backup",
+    "/tools/*",
+    "/tools",
+    "/_opt/*",
+    "/node_modules/*",
+    "/README.md",
+    "/DESIGN.md",
+    "/PRODUCT.md",
+    "/wrangler.jsonc",
+    "/.assetsignore",
+    "/.gitignore",
+    "/.gitattributes"
+  ],
+  "exclude": []
+}
