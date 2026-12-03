@@ -4954,12 +4954,12 @@ setInterval(function(){if(!document.hidden&&tab==='hd')tick()},1000);
             <ul class="kv">
               <li><span><i data-ic="monitor"></i>Chạy trên</span><b>Windows 10, 11</b></li>
               <li><span><i data-ic="plug"></i>Cài đặt</span><b>Không cần</b></li>
-              <li><span><i data-ic="briefcase"></i>Dung lượng</span><b id="mgsize">khoảng 700 KB</b></li>
+              <li><span><i data-ic="briefcase"></i>Dung lượng</span><b id="mgsize">khoảng 1 MB</b></li>
               <li><span><i data-ic="code"></i>Viết bằng</span><b>C#</b></li>
               <li><span><i data-ic="translate"></i>Giao diện</span><b>Tiếng Việt, English</b></li>
               <li><span><i data-ic="flag"></i>Giấy phép</span><b>MIT, mã nguồn mở</b></li>
             </ul>
-            <div class="cta"><a class="btn" id="mgdl" href="https://github.com/nameisminh/typingkeyboardtracking/releases/latest" target="_blank" rel="noopener">Tải về <svg class="bi out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn line" href="https://github.com/nameisminh/typingkeyboardtracking" target="_blank" rel="noopener">Mã nguồn <svg class="bi out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+            <div class="cta"><a class="btn" id="mgdl" href="https://github.com/nameisminh/CATtypingkeyboardtracking/releases/latest" target="_blank" rel="noopener">Tải về <svg class="bi out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn line" href="https://github.com/nameisminh/CATtypingkeyboardtracking" target="_blank" rel="noopener">Mã nguồn <svg class="bi out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
             <p class="note">Ghi chú: app không ghi lại, không lưu và không gửi đi phím nào bạn gõ, chỉ đếm số lần bấm mỗi ngày.</p>
             <p class="note">File exe chưa ký số nên Windows có thể cảnh báo. Bấm More info → Run anyway.</p>
           </div>
@@ -5026,7 +5026,7 @@ setInterval(function(){if(!document.hidden&&tab==='hd')tick()},1000);
 <script>/* Nút "Tải về" Mèo Gõ Phím: hỏi GitHub bản phát hành mới nhất rồi trỏ thẳng tới file .zip, kèm số phiên bản và dung lượng thật.
    App ra bản mới là nút tự theo, không phải sửa trang. Lưu kết quả 10 phút (GitHub chỉ cho 60 lần hỏi/giờ mỗi máy; quá 10 phút thì hiện bản đã lưu trước rồi hỏi lại ngầm); hỏi lỗi thì nút vẫn mở trang Releases mới nhất. */
 (function(){var a=document.getElementById('mgdl'),sz=document.getElementById('mgsize');if(!a)return;
-var K='mgrel',API='https://api.github.com/repos/nameisminh/typingkeyboardtracking/releases/latest';
+var K='mgrel2',API='https://api.github.com/repos/nameisminh/CATtypingkeyboardtracking/releases/latest';
 function kb(n){return n>=1048576?(n/1048576).toFixed(1).replace('.0','')+' MB':Math.round(n/1024)+' KB'}
 function apply(r){if(!r||!r.url)return;a.href=r.url;a.setAttribute('download','');a.title=r.name+' · '+r.ver;if(sz&&r.size)sz.textContent=kb(r.size)+' · '+r.ver}
 var c=null;try{c=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
@@ -6335,7 +6335,7 @@ addEventListener('load',function(){(window.requestIdleCallback||function(f){setT
       {id:'stardew-valley',ic:'sprout',t:'Việt hoá Stardew Valley',m:'Bản dịch cho mod · SMAPI',s:'Đang dịch',p:18,img:'images/mod/stardew-valley.jpg',d:'Dịch các mod Stardew Valley sang tiếng Việt để bạn bè chơi cho dễ.',w:'[Dịch tới đâu rồi, cách cài bản dịch.]',tags:['Stardew Valley','SMAPI','Mod'],link:'https://www.nexusmods.com/stardewvalley'}
     ]},
     app:{label:'Phần mềm',kind:'Dự án',home:'app',wl:'Tải về và dùng thử',shape:'wd',lead:'Những phần mềm nhỏ tôi tự viết.',items:[
-      {id:'meo-go-phim',ic:'code',t:'Mèo Gõ Phím',m:'Thú cưng desktop cho Windows · C#',s:'Đã phát hành',img:'images/app/meo-go-phim.png',d:'Chú mèo nhỏ nằm trên bàn phím ở góc màn hình. Bạn bấm phím nào, mèo chạy tới gõ đúng phím đó; dùng chuột thì mèo vươn đuôi ra cầm chuột. Có 16 loại mèo (hoặc dùng ảnh PNG của bạn), 22 biểu cảm, 6 kiểu bàn phím với 22 mẫu màu, 7 bộ tiếng phím cơ thu từ bàn phím thật, hiệu ứng khi gõ, đếm combo và thống kê số phím gõ mỗi ngày. Gõ mật khẩu thì mèo lấy đuôi che mắt. App không ghi lại phím bạn gõ.',w:'Vào mục Releases trên GitHub, tải file MeoGoPhim-…-windows.zip, giải nén rồi chạy MeoGoPhim.exe. Không cần cài đặt, chạy trên Windows 10 và 11.',tags:['Windows','C#','Mã nguồn mở'],link:'https://github.com/nameisminh/typingkeyboardtracking'}
+      {id:'meo-go-phim',ic:'code',t:'Mèo Gõ Phím',m:'Thú cưng desktop cho Windows · C#',s:'Đã phát hành',img:'images/app/meo-go-phim.png',d:'Chú mèo nhỏ nằm trên bàn phím ở góc màn hình. Bạn bấm phím nào, mèo chạy tới gõ đúng phím đó; dùng chuột thì mèo vươn đuôi ra cầm chuột. Có 16 loại mèo (hoặc dùng ảnh PNG của bạn), 22 biểu cảm, 6 kiểu bàn phím với 22 mẫu màu, 7 bộ tiếng phím cơ thu từ bàn phím thật, hiệu ứng khi gõ, đếm combo và thống kê số phím gõ mỗi ngày. Gõ mật khẩu thì mèo lấy đuôi che mắt. App không ghi lại phím bạn gõ.',w:'Vào mục Releases trên GitHub, tải file MeoGoPhim-…-windows.zip, giải nén rồi chạy MeoGoPhim.exe. Không cần cài đặt, chạy trên Windows 10 và 11.',tags:['Windows','C#','Mã nguồn mở'],link:'https://github.com/nameisminh/CATtypingkeyboardtracking'}
     ]},
     phim:{label:'Xem phim',shape:'',lead:'Những bộ phim tôi xem đi xem lại.',items:[
       {id:'phim-1',t:'Tên phim 1',m:'Marvel · Hành động',s:'Xem lại nhiều lần',img:'images/phim/phim-1.jpg',d:'Phim nói về điều gì.',w:'Cảnh hoặc nhân vật tôi thích nhất.',tags:['Marvel'],link:''},
