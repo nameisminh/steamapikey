@@ -1,6 +1,98 @@
 /* @ts-self-types="./aula_web.d.ts" */
 
 /**
+ * Dựng hoạt ảnh từ các khung do JS giải mã (video): scan mọi khung → fit → sample mọi khung → finish.
+ */
+export class AnimBuilder {
+    __destroy_into_raw() {
+        const ptr = this.__wbg_ptr;
+        this.__wbg_ptr = 0;
+        AnimBuilderFinalization.unregister(this);
+        return ptr;
+    }
+    free() {
+        const ptr = this.__destroy_into_raw();
+        wasm.__wbg_animbuilder_free(ptr, 0);
+    }
+    /**
+     * @param {number} source_frames
+     * @returns {string}
+     */
+    finish(source_frames) {
+        let deferred2_0;
+        let deferred2_1;
+        try {
+            const ret = wasm.animbuilder_finish(this.__wbg_ptr, source_frames);
+            var ptr1 = ret[0];
+            var len1 = ret[1];
+            if (ret[3]) {
+                ptr1 = 0; len1 = 0;
+                throw takeFromExternrefTable0(ret[2]);
+            }
+            deferred2_0 = ptr1;
+            deferred2_1 = len1;
+            return getStringFromWasm0(ptr1, len1);
+        } finally {
+            wasm.__wbindgen_free(deferred2_0, deferred2_1, 1);
+        }
+    }
+    /**
+     * Trả về cách đã dùng: "keys" | "stretch"
+     * @param {string} mode
+     * @returns {string}
+     */
+    fit(mode) {
+        let deferred3_0;
+        let deferred3_1;
+        try {
+            const ptr0 = passStringToWasm0(mode, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            const len0 = WASM_VECTOR_LEN;
+            const ret = wasm.animbuilder_fit(this.__wbg_ptr, ptr0, len0);
+            var ptr2 = ret[0];
+            var len2 = ret[1];
+            if (ret[3]) {
+                ptr2 = 0; len2 = 0;
+                throw takeFromExternrefTable0(ret[2]);
+            }
+            deferred3_0 = ptr2;
+            deferred3_1 = len2;
+            return getStringFromWasm0(ptr2, len2);
+        } finally {
+            wasm.__wbindgen_free(deferred3_0, deferred3_1, 1);
+        }
+    }
+    /**
+     * @param {number} w
+     * @param {number} h
+     */
+    constructor(w, h) {
+        const ret = wasm.animbuilder_new(w, h);
+        this.__wbg_ptr = ret;
+        AnimBuilderFinalization.register(this, this.__wbg_ptr, this);
+        return this;
+    }
+    /**
+     * @param {Uint8Array | number[]} rgba
+     * @param {number} delay_ms
+     */
+    sample(rgba, delay_ms) {
+        const val2 = +delay_ms;
+        const ptr0 = passArray8ToWasm0(rgba, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.animbuilder_sample(this.__wbg_ptr, ptr0, len0, val2);
+    }
+    /**
+     * @param {Uint8Array | number[]} rgba
+     */
+    scan(rgba) {
+        const ptr0 = passArray8ToWasm0(rgba, wasm.__wbindgen_malloc);
+        const len0 = WASM_VECTOR_LEN;
+        wasm.animbuilder_scan(this.__wbg_ptr, ptr0, len0);
+    }
+}
+if (Symbol.dispose) AnimBuilder.prototype[Symbol.dispose] = AnimBuilder.prototype.free;
+
+/**
  * GIF đã chuẩn bị cho màn hình 240×135.
  */
 export class GifJob {
@@ -169,6 +261,42 @@ export function f108Protocol() {
 }
 
 /**
+ * GIF → hoạt ảnh đèn từng phím. `mode`: "auto" | "keys" | "stretch"
+ * @param {Uint8Array | number[]} bytes
+ * @param {string} mode
+ * @returns {string}
+ */
+export function keyAnimFromGif(bytes, mode) {
+    let deferred4_0;
+    let deferred4_1;
+    try {
+        let ptr0, len0, ptr1, len1;
+        try {
+            ptr0 = passArray8ToWasm0(bytes, wasm.__wbindgen_malloc);
+            len0 = WASM_VECTOR_LEN;
+            ptr1 = passStringToWasm0(mode, wasm.__wbindgen_malloc, wasm.__wbindgen_realloc);
+            len1 = WASM_VECTOR_LEN;
+        } catch (e) {
+            if (ptr1) { wasm.__wbindgen_free(ptr1, len1 * 1, 1); }
+            if (ptr0) { wasm.__wbindgen_free(ptr0, len0 * 1, 1); }
+            throw e;
+        }
+        const ret = wasm.keyAnimFromGif(ptr0, len0, ptr1, len1);
+        var ptr3 = ret[0];
+        var len3 = ret[1];
+        if (ret[3]) {
+            ptr3 = 0; len3 = 0;
+            throw takeFromExternrefTable0(ret[2]);
+        }
+        deferred4_0 = ptr3;
+        deferred4_1 = len3;
+        return getStringFromWasm0(ptr3, len3);
+    } finally {
+        wasm.__wbindgen_free(deferred4_0, deferred4_1, 1);
+    }
+}
+
+/**
  * Layout 104 phím: [{id, led, name, label, x, y, w, h}, ...]
  * @returns {string}
  */
@@ -290,6 +418,9 @@ function __wbg_get_imports() {
     };
 }
 
+const AnimBuilderFinalization = (typeof FinalizationRegistry === 'undefined')
+    ? { register: () => {}, unregister: () => {} }
+    : new FinalizationRegistry(ptr => wasm.__wbg_animbuilder_free(ptr, 1));
 const GifJobFinalization = (typeof FinalizationRegistry === 'undefined')
     ? { register: () => {}, unregister: () => {} }
     : new FinalizationRegistry(ptr => wasm.__wbg_gifjob_free(ptr, 1));
