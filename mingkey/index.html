@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MingKey · Bộ gõ tiếng Việt cho Windows</title>
+<meta name="description" content="MingKey: bộ gõ tiếng Việt Telex cho Windows, mã nguồn mở, viết bằng Rust. Gõ đúng như UniKey, tự tắt khi chơi game, vẫn chat có dấu trong game.">
+<meta property="og:title" content="MingKey · Bộ gõ tiếng Việt cho Windows">
+<meta property="og:description" content="Gõ Telex đúng như UniKey, tự tắt khi chơi game, vẫn chat có dấu trong game. Mã nguồn mở, viết bằng Rust.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="/icon-192.png">
+<script>
+/* Dùng chung lựa chọn của trang chủ: ngôn ngữ (localStorage.lang) và sáng/tối (localStorage.theme). */
+try{var _t=localStorage.getItem('theme');if(_t==='light'||_t==='dark')document.documentElement.setAttribute('data-theme',_t);else if(matchMedia('(prefers-color-scheme: light)').matches)document.documentElement.setAttribute('data-theme','light')}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#000;--card:#0c0c0c;--card2:#161616;--line:#232323;--line-hi:#4a4a4a;
+  --text:#f5f5f5;--muted:#8f8f8f;--white:#fff;--on-white:#000;--acc:#8bf0a8;
+  --glass:rgba(255,255,255,.055);--glass-hi:rgba(255,255,255,.11);
+  --s1:#ff5f6d;--s2:#ffc371;--s3:#8bf0a8;--s4:#4fd1ff;--s5:#a78bfa;--s6:#ff7ad9;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --head:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+[data-theme=light]{
+  --bg:#fafafa;--card:#fff;--card2:#efefef;--line:#e3e3e3;--line-hi:#b9b9b9;
+  --text:#0a0a0a;--muted:#6a6a6a;--white:#0a0a0a;--on-white:#fff;--acc:#17803f;
+  --glass:rgba(0,0,0,.04);--glass-hi:rgba(0,0,0,.08);
+  --s1:#e11d48;--s2:#d97706;--s3:#16a34a;--s4:#0284c7;--s5:#7c3aed;--s6:#c026d3;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.75 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--s5);color:#fff}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+
+/* đầu trang */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:.75rem;height:3.6rem}
+.brand{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;font-weight:700}
+.brand i{display:grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:.6rem;font-style:normal;font-family:var(--head);background:var(--white);color:var(--on-white)}
+.brand span{color:var(--muted);font-weight:500}
+.sp{flex:1}
+.pill{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--glass)}
+.pill button{border:0;background:none;color:var(--muted);font:500 .78rem var(--mono);padding:.25rem .65rem;border-radius:999px;cursor:pointer}
+.pill button.on{background:var(--white);color:var(--on-white)}
+.round{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--text);cursor:pointer}
+.round:hover{border-color:var(--line-hi)}
+.round svg{width:1.1rem;height:1.1rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* chữ */
+.eyebrow{font:400 .78rem var(--mono);color:var(--muted);letter-spacing:.02em;margin:0 0 .9rem}
+.eyebrow::before{content:"// ";color:var(--acc)}
+h1,h2{font-family:var(--head);font-weight:800;letter-spacing:-.03em;margin:0}
+h1{font-size:clamp(2.8rem,9vw,5.2rem);line-height:1}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15}
+.spec{background:linear-gradient(90deg,var(--s1),var(--s2),var(--s3),var(--s4),var(--s5),var(--s6),var(--s1));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
+@keyframes flow{to{background-position:300% 0}}
+.lead{color:var(--muted);font-size:1.1rem;max-width:40rem;margin:1.1rem 0 0}
+h3{font:600 1.15rem var(--head);margin:0 0 .4rem}
+
+/* nút */
+.cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;height:2.7rem;padding:0 1.3rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;background:var(--white);color:var(--on-white);border:1px solid var(--white);transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.line{background:var(--glass);color:var(--text);border-color:var(--line)}
+.btn.line:hover{border-color:var(--line-hi)}
+.btn svg{width:1rem;height:1rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.small{font:400 .78rem var(--mono);color:var(--muted);margin-top:.8rem}
+
+/* phần */
+section{padding:4.5rem 0 0}
+.hero{padding-top:4rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));margin-top:1.8rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.4rem;transition:border-color .2s}
+.card:hover{border-color:var(--line-hi)}
+.card p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.65}
+.card .ic{font:500 .78rem var(--mono);color:var(--acc);margin-bottom:.7rem}
+
+/* khung terminal */
+.term{margin-top:2.4rem;background:var(--card);border:1px solid var(--line);border-radius:1rem;overflow:hidden}
+.term .bar{display:flex;align-items:center;gap:.4rem;padding:.7rem 1rem;border-bottom:1px solid var(--line);font:400 .78rem var(--mono);color:var(--muted)}
+.term .bar i{width:.65rem;height:.65rem;border-radius:50%;background:var(--line-hi)}
+.term .bar span{margin-left:.5rem}
+.term pre{margin:0;padding:1.1rem 1.2rem;font:400 .92rem/1.9 var(--mono);overflow-x:auto}
+.term .k{color:var(--muted)}
+.term .a{color:var(--acc)}
+.caret{display:inline-block;width:.55em;height:1.1em;vertical-align:-.15em;background:var(--text);animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* bảng thông số */
+.kv{list-style:none;margin:0;padding:0}
+.kv li{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.kv li:last-child{border-bottom:0}
+.kv span{color:var(--muted)}
+.kv b{font-weight:600;text-align:right}
+
+/* các bước */
+.steps{counter-reset:s;list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr))}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1.4rem;color:var(--muted);font-size:.95rem}
+.steps li::before{content:"0" counter(s);display:block;font:800 2rem var(--head);color:transparent;-webkit-text-stroke:1px var(--line-hi);margin-bottom:.4rem}
+.steps b{color:var(--text)}
+kbd{font:500 .82rem var(--mono);border:1px solid var(--line-hi);border-bottom-width:2px;border-radius:.35rem;padding:.05rem .4rem;color:var(--text);background:var(--card2)}
+
+/* hỏi đáp */
+details{background:var(--card);border:1px solid var(--line);border-radius:.8rem;padding:1rem 1.2rem;margin-top:.7rem}
+details[open]{border-color:var(--line-hi)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--mono);color:var(--muted)}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:.7rem 0 0;font-size:.95rem}
+
+footer{margin-top:5rem;padding:2rem 0 3rem;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:space-between}
+footer a{color:var(--text)}
+
+@media (prefers-reduced-motion:reduce){.spec,.caret{animation:none}.btn{transition:none}}
+@media (max-width:560px){.brand span{display:none}h1{font-size:3rem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="/" title="Về trang chủ của Ming"><i>M</i>Ming<span>/ MingKey</span></a>
+    <div class="sp"></div>
+    <div class="pill" role="group" aria-label="Ngôn ngữ"><button data-lang="vi">VI</button><button data-lang="en">EN</button></div>
+    <button class="round" id="theme" title="Đổi sáng / tối" aria-label="Đổi sáng / tối"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Dự án · Rust + Tauri · Windows</p>
+    <h1 class="spec">MingKey</h1>
+    <p class="lead">Bộ gõ tiếng Việt Telex cho Windows. Gõ đúng như UniKey, tự tắt khi chơi game mà vẫn chat có dấu được, mã nguồn mở và miễn phí.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/nameisminh/mingkey/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Tải cho Windows</span></a>
+      <a class="btn line" href="https://github.com/nameisminh/mingkey" target="_blank" rel="noopener"><span>Mã nguồn</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+    </div>
+    <p class="small">Windows 10, 11 · tự cập nhật khi có bản mới</p>
+
+    <div class="term" aria-label="Ví dụ gõ Telex">
+      <div class="bar"><i></i><i></i><i></i><span>telex</span></div>
+<pre><span class="k">tieengs Vieetj  </span> → <span class="a">tiếng Việt</span>
+<span class="k">nguwoif         </span> → <span class="a">người</span>
+<span class="k">cuocoj, cuojoc  </span> → <span class="a">cuộc</span> <span class="k">// dấu gõ ở đâu cũng được</span>
+<span class="k">windows         </span> → <span class="a">windows</span> <span class="k">// từ tiếng Anh tự trả lại</span>
+<span class="k">vn + space      </span> → <span class="a">Việt Nam</span> <span class="k">// gõ tắt</span> <span class="caret" aria-hidden="true"></span></pre>
+    </div>
+  </section>
+
+  <section id="features">
+    <p class="eyebrow">Làm được gì</p>
+    <h2>Gõ đúng, không phá game</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">01 · gõ</div><h3>Gõ đúng như UniKey</h3><p>Lõi gõ được dịch từ UniKey sang Rust: đặt dấu tự do, kiểm tra chính tả, tự trả lại từ tiếng Anh, đặt dấu kiểu cũ hoặc mới (hòa / hoà).</p></div>
+      <div class="card"><div class="ic">02 · game</div><h3>Không phá game</h3><p>Tự nhận ra Valorant, Liên Minh, CS2, Dota 2, PUBG và mọi game Unreal Engine. Đang chơi thì tắt tiếng Việt, bấm Enter mở chat là gõ có dấu.</p></div>
+      <div class="card"><div class="ic">03 · văn phòng</div><h3>Hợp với Excel, trình duyệt</h3><p>Sửa lỗi mất chữ ở ô gợi ý tự động của Excel, Google Sheets, thanh địa chỉ trình duyệt, Outlook, LibreOffice và WPS.</p></div>
+      <div class="card"><div class="ic">04 · tiện</div><h3>Nhớ Anh/Việt từng ứng dụng</h3><p>VS Code luôn tiếng Anh, Zalo luôn tiếng Việt. Có phím phục hồi từ, gõ tắt, tự viết hoa đầu câu và đầu dòng.</p></div>
+      <div class="card"><div class="ic">05 · hệ thống</div><h3>Chạy bằng quyền admin</h3><p>Gõ được trong game và ứng dụng chạy bằng quyền admin. Khởi động cùng Windows mà không bị hỏi UAC mỗi lần mở máy.</p></div>
+      <div class="card"><div class="ic">06 · nhẹ</div><h3>Nhẹ, tự cập nhật</h3><p>Một file exe nhỏ, nằm dưới khay hệ thống. Có bản mới thì tự tải và cài, không cần làm gì.</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <p class="eyebrow">Bắt đầu</p>
+    <h2>Ba bước là gõ được</h2>
+    <ol class="steps">
+      <li><b>Tải file cài</b> từ trang GitHub của MingKey rồi chạy.</li>
+      <li><b>Icon V / E</b> hiện dưới khay hệ thống: V là tiếng Việt, E là tiếng Anh.</li>
+      <li><b>Bấm <kbd>Alt</kbd> + <kbd>Z</kbd></b> để chuyển Anh / Việt. Đổi phím khác trong phần cài đặt.</li>
+    </ol>
+  </section>
+
+  <section id="tech">
+    <p class="eyebrow">Kỹ thuật</p>
+    <h2>Bên trong MingKey</h2>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i><span>mingkey --info</span></div>
+      <div style="padding:.4rem 1.2rem">
+        <ul class="kv">
+          <li><span>Viết bằng</span><b>Rust, giao diện Tauri 2</b></li>
+          <li><span>Lõi gõ</span><b>dịch từ UniKey (Phạm Kim Long)</b></li>
+          <li><span>Bắt phím</span><b>WH_KEYBOARD_LL, gửi chữ Unicode</b></li>
+          <li><span>Kiểu gõ</span><b>Telex, bảng mã Unicode</b></li>
+          <li><span>Giấy phép</span><b>lõi gõ LGPL, phần còn lại MIT</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <p class="eyebrow">Hỏi đáp</p>
+    <h2>Hay được hỏi</h2>
+    <details><summary>Chơi game có bị anti-cheat để ý không?</summary><p>MingKey không đọc hay ghi gì vào game. Khi đang chơi nó chỉ để phím đi thẳng qua. Muốn chắc chắn hơn nữa, bật "Gỡ hẳn khỏi bàn phím khi chơi" trong tab Game: khi đó trong game không còn hook bàn phím nào, đổi lại không chat có dấu được.</p></details>
+    <details><summary>Dùng chung với UniKey, EVKey được không?</summary><p>Không nên. Hai bộ gõ cùng chạy sẽ thêm dấu hai lần. Hãy tắt bộ gõ kia trước khi dùng MingKey.</p></details>
+    <details><summary>Windows báo "Windows protected your PC"?</summary><p>File cài chưa được ký bằng chứng chỉ trả phí nên SmartScreen hỏi lại. Bấm "More info" rồi "Run anyway". Mã nguồn có trên GitHub để bạn tự kiểm tra hoặc tự build.</p></details>
+    <details><summary>Có VNI, VIQR không?</summary><p>Hiện chỉ có Telex với bảng mã Unicode, là kiểu dùng nhiều nhất bây giờ.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Lõi gõ dựa trên UniKey của Phạm Kim Long, giấy phép LGPL.</span>
+    <a href="/">← Về trang của Ming</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var EN={
+    "MingKey · Bộ gõ tiếng Việt cho Windows":"MingKey · Vietnamese keyboard for Windows",
+    "Dự án · Rust + Tauri · Windows":"Project · Rust + Tauri · Windows",
+    "Bộ gõ tiếng Việt Telex cho Windows. Gõ đúng như UniKey, tự tắt khi chơi game mà vẫn chat có dấu được, mã nguồn mở và miễn phí.":"A Vietnamese Telex keyboard for Windows. Types exactly like UniKey, steps aside while you play games yet still lets you chat in Vietnamese, open source and free.",
+    "Tải cho Windows":"Download for Windows","Mã nguồn":"Source code",
+    "Windows 10, 11 · tự cập nhật khi có bản mới":"Windows 10, 11 · updates itself when a new version is out",
+    "// dấu gõ ở đâu cũng được":"// marks can go anywhere","// từ tiếng Anh tự trả lại":"// English words left alone","// gõ tắt":"// shortcut",
+    "Làm được gì":"What it does","Gõ đúng, không phá game":"Types right, stays out of your games",
+    "01 · gõ":"01 · typing","02 · game":"02 · games","03 · văn phòng":"03 · office","04 · tiện":"04 · handy","05 · hệ thống":"05 · system","06 · nhẹ":"06 · light",
+    "Gõ đúng như UniKey":"Types exactly like UniKey",
+    "Lõi gõ được dịch từ UniKey sang Rust: đặt dấu tự do, kiểm tra chính tả, tự trả lại từ tiếng Anh, đặt dấu kiểu cũ hoặc mới (hòa / hoà).":"The typing core is UniKey's engine translated to Rust: free mark placement, spell check, English words restored automatically, old or new tone placement (hòa / hoà).",
+    "Không phá game":"Stays out of your games",
+    "Tự nhận ra Valorant, Liên Minh, CS2, Dota 2, PUBG và mọi game Unreal Engine. Đang chơi thì tắt tiếng Việt, bấm Enter mở chat là gõ có dấu.":"Recognizes Valorant, League of Legends, CS2, Dota 2, PUBG and every Unreal Engine game. Vietnamese is off while you play; press Enter to open chat and type with accents.",
+    "Hợp với Excel, trình duyệt":"Works with Excel and browsers",
+    "Sửa lỗi mất chữ ở ô gợi ý tự động của Excel, Google Sheets, thanh địa chỉ trình duyệt, Outlook, LibreOffice và WPS.":"Fixes lost letters in the autocomplete boxes of Excel, Google Sheets, browser address bars, Outlook, LibreOffice and WPS.",
+    "Nhớ Anh/Việt từng ứng dụng":"Remembers EN/VN per app",
+    "VS Code luôn tiếng Anh, Zalo luôn tiếng Việt. Có phím phục hồi từ, gõ tắt, tự viết hoa đầu câu và đầu dòng.":"VS Code stays English, Zalo stays Vietnamese. Plus a restore-word key, text shortcuts and automatic capitals at the start of sentences and lines.",
+    "Chạy bằng quyền admin":"Runs as administrator",
+    "Gõ được trong game và ứng dụng chạy bằng quyền admin. Khởi động cùng Windows mà không bị hỏi UAC mỗi lần mở máy.":"Types into games and apps running as administrator. Starts with Windows without a UAC prompt on every boot.",
+    "Nhẹ, tự cập nhật":"Light and self-updating",
+    "Một file exe nhỏ, nằm dưới khay hệ thống. Có bản mới thì tự tải và cài, không cần làm gì.":"One small exe that lives in the system tray. New versions download and install themselves.",
+    "Bắt đầu":"Get started","Ba bước là gõ được":"Three steps to start typing",
+    "Tải file cài":"Download the installer"," từ trang GitHub của MingKey rồi chạy.":" from MingKey's GitHub page and run it.",
+    "Icon V / E":"The V / E icon"," hiện dưới khay hệ thống: V là tiếng Việt, E là tiếng Anh.":" appears in the system tray: V is Vietnamese, E is English.",
+    "Bấm ":"Press "," để chuyển Anh / Việt. Đổi phím khác trong phần cài đặt.":" to switch English / Vietnamese. Pick another key in the settings.",
+    "Kỹ thuật":"Tech","Bên trong MingKey":"Inside MingKey",
+    "Viết bằng":"Written in","Rust, giao diện Tauri 2":"Rust, Tauri 2 interface","Lõi gõ":"Typing core","dịch từ UniKey (Phạm Kim Long)":"translated from UniKey (Phạm Kim Long)",
+    "Bắt phím":"Key capture","WH_KEYBOARD_LL, gửi chữ Unicode":"WH_KEYBOARD_LL, sends Unicode text","Kiểu gõ":"Input method","Telex, bảng mã Unicode":"Telex, Unicode",
+    "Giấy phép":"License","lõi gõ LGPL, phần còn lại MIT":"LGPL core, MIT for the rest",
+    "Hỏi đáp":"FAQ","Hay được hỏi":"Common questions",
+    "Chơi game có bị anti-cheat để ý không?":"Will anti-cheat mind it?",
+    "MingKey không đọc hay ghi gì vào game. Khi đang chơi nó chỉ để phím đi thẳng qua. Muốn chắc chắn hơn nữa, bật \"Gỡ hẳn khỏi bàn phím khi chơi\" trong tab Game: khi đó trong game không còn hook bàn phím nào, đổi lại không chat có dấu được.":"MingKey never reads or writes anything in a game. While you play it just lets keys pass through. To be extra safe, turn on \"Unhook while playing\" in the Game tab: no keyboard hook is left while in game, at the cost of not being able to chat with accents.",
+    "Dùng chung với UniKey, EVKey được không?":"Can I run it alongside UniKey or EVKey?",
+    "Không nên. Hai bộ gõ cùng chạy sẽ thêm dấu hai lần. Hãy tắt bộ gõ kia trước khi dùng MingKey.":"Better not. Two keyboards running together add every mark twice. Quit the other one before using MingKey.",
+    "Windows báo \"Windows protected your PC\"?":"Windows says \"Windows protected your PC\"?",
+    "File cài chưa được ký bằng chứng chỉ trả phí nên SmartScreen hỏi lại. Bấm \"More info\" rồi \"Run anyway\". Mã nguồn có trên GitHub để bạn tự kiểm tra hoặc tự build.":"The installer isn't signed with a paid certificate, so SmartScreen asks first. Click \"More info\", then \"Run anyway\". The source is on GitHub if you'd like to check it or build it yourself.",
+    "Có VNI, VIQR không?":"Is there VNI or VIQR?",
+    "Hiện chỉ có Telex với bảng mã Unicode, là kiểu dùng nhiều nhất bây giờ.":"Only Telex with Unicode for now, the most common setup today.",
+    "Lõi gõ dựa trên UniKey của Phạm Kim Long, giấy phép LGPL.":"Typing core based on UniKey by Phạm Kim Long, LGPL license.",
+    "← Về trang của Ming":"← Back to Ming's page",
+    "Về trang chủ của Ming":"Back to Ming's home page","Đổi sáng / tối":"Toggle light / dark","Ngôn ngữ":"Language","Ví dụ gõ Telex":"Telex typing examples"
+  };
+  /* Ghi lại chữ gốc tiếng Việt của mọi nút chữ và thuộc tính, để đổi qua lại không mất bản gốc. */
+  var nodes=[],attrs=[],ATTR=['title','aria-label'];
+  var walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  for(var n;(n=walk.nextNode());){if(EN.hasOwnProperty(n.nodeValue))nodes.push([n,n.nodeValue])}
+  document.querySelectorAll('[title],[aria-label]').forEach(function(el){ATTR.forEach(function(a){var v=el.getAttribute(a);if(v&&EN.hasOwnProperty(v))attrs.push([el,a,v])})});
+  var vi=document.title;
+  function setLang(l){
+    var en=l==='en';
+    document.documentElement.lang=l;
+    nodes.forEach(function(p){p[0].nodeValue=en?EN[p[1]]:p[1]});
+    attrs.forEach(function(p){p[0].setAttribute(p[1],en?EN[p[2]]:p[2])});
+    document.title=en?EN[vi]:vi;
+    document.querySelectorAll('[data-lang]').forEach(function(b){b.classList.toggle('on',b.dataset.lang===l)});
+  }
+  function autoLang(){
+    try{var s=localStorage.getItem('lang');if(s==='vi'||s==='en')return s}catch(e){}
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+    return (/^Asia\/(Ho_Chi_Minh|Saigon)$/.test(tz)||/^vi/i.test(navigator.language||''))?'vi':'en';
+  }
+  setLang(autoLang());
+  document.querySelectorAll('[data-lang]').forEach(function(b){b.addEventListener('click',function(){
+    try{localStorage.setItem('lang',b.dataset.lang)}catch(e){}
+    setLang(b.dataset.lang);
+  })});
+  document.getElementById('theme').addEventListener('click',function(){
+    var light=document.documentElement.getAttribute('data-theme')!=='light';
+    document.documentElement.setAttribute('data-theme',light?'light':'dark');
+    try{localStorage.setItem('theme',light?'light':'dark')}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
    - music/tracks.js và các file lời .lrc: ưu tiên mạng và luôn bỏ qua cache cũ (thêm bài mới là thấy ngay), mất mạng thì dùng bản đã lưu.
    - Ảnh, font, steam.json: cho xem bản đã lưu ngay, đồng thời tải bản mới ngầm.
    - Nhạc, video, API (thời tiết, Discord, lời bài hát, thống kê): không lưu, để trình duyệt tự xử lý. */
-const VERSION = 'v73';
+const VERSION = 'v74';
 const CORE = 'ming-core-' + VERSION;
 const RT = 'ming-rt-' + VERSION;
 const MAX_RT = 300;
@@ -51,6 +51,7 @@ self.addEventListener('fetch', (e) => {
     if (url.pathname.endsWith('/sw.js')) return;
     if (url.pathname.startsWith('/api/')) return;           /* API (góc bí mật...): không bao giờ lưu cache */
     if (url.pathname === '/aula' || url.pathname.startsWith('/aula/')) return; /* AULA Studio: trang riêng, để trình duyệt tự xử lý (không ghi đè bản lưu của trang chính) */
+    if (url.pathname === '/mingkey' || url.pathname.startsWith('/mingkey/')) return; /* MingKey: trang riêng, như AULA Studio */
     if (req.mode === 'navigate') { e.respondWith(navigate(req)); return; }
     if (/\/music\/(tracks\.js|[^/]+\.lrc)$/i.test(url.pathname)) { e.respondWith(netFirst(req)); return; }
     e.respondWith(swr(e, req));
