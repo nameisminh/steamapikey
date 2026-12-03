@@ -143,10 +143,10 @@ footer a{color:var(--text)}
     <h1 class="spec">MingKey</h1>
     <p class="lead">Bộ gõ tiếng Việt Telex cho Windows. Gõ đúng như UniKey, tự tắt khi chơi game mà vẫn chat có dấu được, mã nguồn mở và miễn phí.</p>
     <div class="cta">
-      <a class="btn" href="https://github.com/nameisminh/mingkey/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Tải cho Windows</span></a>
+      <a class="btn" id="mkdl" href="https://github.com/nameisminh/mingkey/releases/latest" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Tải cho Windows</span></a>
       <a class="btn line" href="https://github.com/nameisminh/mingkey" target="_blank" rel="noopener"><span>Mã nguồn</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
     </div>
-    <p class="small">Windows 10, 11 · tự cập nhật khi có bản mới</p>
+    <p class="small"><span id="mkver"></span>Windows 10, 11 · tự cập nhật khi có bản mới</p>
 
     <div class="term" aria-label="Ví dụ gõ Telex">
       <div class="bar"><i></i><i></i><i></i><span>telex</span></div>
@@ -288,6 +288,31 @@ footer a{color:var(--text)}
     document.documentElement.setAttribute('data-theme',light?'light':'dark');
     try{localStorage.setItem('theme',light?'light':'dark')}catch(e){}
   });
+})();
+</script>
+<script>
+/* Nút "Tải cho Windows": hỏi GitHub bản phát hành mới nhất rồi trỏ thẳng tới file cài, kèm phiên bản và dung lượng thật
+   (giống nút "Tải về" Mèo Gõ Phím ở trang chủ). Ra bản mới là nút tự theo, không phải sửa trang.
+   Lưu kết quả 10 phút (GitHub chỉ cho 60 lần hỏi/giờ mỗi máy); hỏi lỗi thì nút vẫn mở trang Releases mới nhất. */
+(function(){
+  var a=document.getElementById('mkdl'),v=document.getElementById('mkver');if(!a)return;
+  var K='mkrel1',API='https://api.github.com/repos/nameisminh/mingkey/releases/latest';
+  function mb(n){return n>=1048576?(n/1048576).toFixed(1).replace('.0','')+' MB':Math.round(n/1024)+' KB'}
+  function apply(r){
+    if(!r||!r.url)return;
+    a.href=r.url;a.title=r.name+' · '+r.ver;
+    if(v)v.textContent=r.ver+(r.size?' · '+mb(r.size):'')+' · ';
+  }
+  var c=null;try{c=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+  if(c)apply(c);
+  if(c&&Date.now()-c.at<6e5)return;
+  if(!window.fetch)return;
+  fetch(API,{headers:{Accept:'application/vnd.github+json'}}).then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){
+    var as=(j.assets||[]).filter(function(s){return /-setup\.exe$/i.test(s.name)})[0]||(j.assets||[]).filter(function(s){return /\.(exe|msi)$/i.test(s.name)})[0];
+    if(!as)return;
+    var r={url:as.browser_download_url,name:as.name,size:as.size,ver:j.tag_name||'',at:Date.now()};
+    apply(r);try{localStorage.setItem(K,JSON.stringify(r))}catch(e){}
+  }).catch(function(){});
 })();
 </script>
 </body>
