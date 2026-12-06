@@ -1087,23 +1087,28 @@ function grid(f){fs=f;cw=f;cols=Math.ceil(W/cw);rows=Math.ceil(H/fs)}
 /* máy yếu thì tự thưa ô chữ lại, máy khỏe thì mịn lại */
 function loop(ts){raf=requestAnimationFrame(loop);if(!S)return;
  /* cảnh card đồ hoạ đang dịch ngầm: tạm chạy bản vẽ bằng CPU, dịch xong thì chuyển sang */
- if(S.gl&&!GLX.on&&GLX.ready(S.gl)){show(cur);return}var isgl=GLX.on&&S&&S.gl;if(ts-last<(isgl?32:42))return;var dt=ts-last;last=ts;var a=performance.now();draw((ts-t0)/1000);if(isgl){GLX.tune(dt);return}if(S.r)return;if(fr++<5)return;ema=ema*.8+(performance.now()-a)*.2;if(ema>34&&fs<fb*2.4){grid(fs*1.12);ema=26;fr=-40}else if(ema<19&&fs>fb*1.01){grid(Math.max(fb,fs/1.1));ema=26;fr=-40}}
+ if(S.gl&&!GLX.on&&GLX.ready(S.gl)){show(cur);return}var isgl=GLX.on&&S&&S.gl;if(ts-last<(isgl?32:42))return;var dt=ts-last;last=ts;if(dt>250)return;var a=performance.now();draw((ts-t0)/1000);if(isgl){GLX.tune(dt);return}if(S.r)return;if(fr++<5)return;ema=ema*.8+(performance.now()-a)*.2;if(ema>34&&fs<fb*2.4){grid(fs*1.12);ema=26;fr=-40}else if(ema<19&&fs>fb*1.01){grid(Math.max(fb,fs/1.1));ema=26;fr=-40}}
 function show(k){cur=scene(k)?k:'tim';S=scene(cur);var g=false;if(S.gl&&gcv){g=GLX.start(gcv);if(g){GLX.setup();g=GLX.use(S.gl,S.glm)}}if(!g&&S.fb){cur=S.fb;S=scene(cur)}GLX.on=g;cv.style.visibility=g?'hidden':'visible';gcv.style.display=g?'block':'none';if(!g&&S.init)S.init();t0=performance.now();var tq=(location.search.match(/[?&]asct=([0-9.]+)/)||[])[1];if(tq)t0-=tq*1000;[].forEach.call(o.querySelectorAll('.pk button'),function(x){x.classList.toggle('on',x.dataset.k===cur)});if(reduce)draw(S.still||1.5)}
-function open(){if(!o){o=document.createElement('div');o.id='aso';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Tranh ASCII 3D');
+function open(){if(o)return;if(!o){o=document.createElement('div');o.id='aso';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Tranh ASCII 3D');
  o.innerHTML='<canvas></canvas><canvas class="gl" style="position:absolute;left:0;top:0;display:none"></canvas><div class="pk"></div><button type="button" class="x" aria-label="Đóng">×</button><p>Bấm bất kỳ đâu hoặc Esc để đóng</p>';document.body.appendChild(o);cv=o.querySelector('canvas');gcv=o.querySelector('canvas.gl');c=cv.getContext('2d');o.addEventListener('click',close);
+ /* card đồ hoạ bị reset (máy ngủ, khoá màn hình, driver khởi động lại): đóng tranh luôn cho trang khỏi kẹt; bấm ASC lại là dựng mới */
+ gcv.addEventListener('webglcontextlost',function(e){e.preventDefault();setTimeout(close,0)});
  var pk=o.querySelector('.pk');pk.hidden=!PICK;pk.addEventListener('click',function(e){e.stopPropagation()});
  LIST.forEach(function(l){var x=document.createElement('button');x.type='button';x.dataset.k=l[0];x.textContent=ENL()?l[2]:l[1];x.addEventListener('click',function(){show(l[0])});pk.appendChild(x)});relabel()}
  W=cv.width=innerWidth;H=cv.height=innerHeight;fb=Math.max(H/125,W/230);grid(fb);ema=24;fr=0;
  reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- o.hidden=false;document.documentElement.style.overflow='hidden';o.querySelector('.x').focus();addEventListener('keydown',esc);document.addEventListener('visibilitychange',vis);document.addEventListener('langchange',onLang);wake();o.addEventListener('pointermove',wake);o.addEventListener('pointerdown',wake);o.addEventListener('touchstart',wake,{passive:true});
+ o.hidden=false;document.documentElement.style.overflow='hidden';o.querySelector('.x').focus();addEventListener('keydown',esc);addEventListener('keydown',wake);addEventListener('wheel',wake,{passive:true});document.addEventListener('visibilitychange',vis);document.addEventListener('langchange',onLang);nap=false;wake();o.addEventListener('pointermove',wake);o.addEventListener('pointerdown',wake);o.addEventListener('touchstart',wake,{passive:true});
  /* khung đen hiện trước, rồi mới dựng cảnh ở khung kế để lúc bấm không bị khựng */
  requestAnimationFrame(function(){requestAnimationFrame(function(){if(!o)return;show(pick());if(!reduce)raf=requestAnimationFrame(loop)})})}
 /* để yên chuột ~2,5 giây thì ẩn nút và dòng chữ để ngắm tranh; động chuột / chạm là hiện lại */
-var idleT=0;function wake(){if(!o)return;o.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(function(){if(o)o.classList.add('idle')},2500)}
+/* treo máy (không chuột, không phím) ~45 giây thì dừng vòng vẽ, giữ nguyên khung cuối: card đồ hoạ được nghỉ, trang không bị nóng máy rồi tụt khung hình. Động vào là chạy tiếp ngay */
+var idleT=0,napT=0,nap=false;function wake(){if(!o)return;o.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(function(){if(o)o.classList.add('idle')},2500);
+ clearTimeout(napT);napT=setTimeout(function(){if(!o)return;nap=true;cancelAnimationFrame(raf);raf=0},45000);
+ if(nap){nap=false;vis()}}
 function esc(e){if(e.key==='Escape')close()}
-function vis(){cancelAnimationFrame(raf);if(!document.hidden&&!reduce)raf=requestAnimationFrame(loop)}
+function vis(){cancelAnimationFrame(raf);raf=0;last=0;if(!document.hidden&&!reduce&&!nap&&S)raf=requestAnimationFrame(loop)}
 /* đóng là gỡ hẳn: dừng vòng vẽ, bỏ sự kiện, xoá khung và canvas khỏi bộ nhớ */
-function close(){if(!o)return;clearTimeout(idleT);document.removeEventListener('langchange',onLang);cancelAnimationFrame(raf);raf=0;removeEventListener('keydown',esc);document.removeEventListener('visibilitychange',vis);GLX.dispose();o.remove();o=cv=gcv=c=S=GC=GX=null;document.documentElement.style.overflow='';if(b)b.focus()}
+function close(){if(!o)return;clearTimeout(idleT);clearTimeout(napT);nap=false;document.removeEventListener('langchange',onLang);cancelAnimationFrame(raf);raf=0;removeEventListener('keydown',esc);removeEventListener('keydown',wake);removeEventListener('wheel',wake);document.removeEventListener('visibilitychange',vis);GLX.dispose();o.remove();o=cv=gcv=c=S=GC=GX=null;document.documentElement.style.overflow='';if(b)b.focus()}
 window.__ascOpen=open;
 /* làm nóng lúc rảnh: biên dịch sẵn shader cảnh mặc định trên khung 64x64 rồi bỏ ngay (trình duyệt giữ bản đã dịch), lúc bấm nút khỏi bị khựng. Không giữ gì lại trong bộ nhớ. */
 window.__ascWarm=function(){if(o||window.__ascWarmed)return;window.__ascWarmed=1;try{var s=scene(pick());if(!s||!s.gl)return;var w=W,h=H,cx=document.createElement('canvas');cx.width=cx.height=64;
