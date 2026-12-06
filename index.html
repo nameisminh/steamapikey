@@ -5038,6 +5038,50 @@ setInterval(function(){if(!document.hidden&&tab==='hd')tick()},1000);
           </div>
         </div>
       </div>
+      <div class="rv" style="margin-top:4.5rem">
+        <p class="eyebrow ei"><i data-ic="code"></i><span>Dự án · Đang phát triển</span></p>
+        <h2>mig</h2>
+        <p class="lead">"Dynamic Island" kiểu iPhone cho Windows. Một viên thuốc đen ở mép trên màn hình: hiện nhạc đang phát kèm lời bài hát, tự giãn ra khi chỉnh âm lượng, cắm sạc hay có thông báo, bấm vào thì mở bảng thời tiết, lịch sử clipboard, kệ file và điều khiển nhanh. Đang ở bản thử nghiệm (alpha), tôi vẫn ra bản mới thường xuyên.</p>
+      </div>
+      <div class="mshots rv">
+        <figure class="mshot"><img src="images/app/mig-hoatdong.png" width="583" height="555" alt="Viên thuốc của mig ở mép trên màn hình trong các trạng thái: đôi mắt và đồng hồ lúc nghỉ, lời bài hát đang phát, thông báo Discord, chỉnh âm lượng, đang sạc pin, đổi sang tai nghe" loading="lazy" decoding="async"><figcaption>Tự giãn ra khi có nhạc, thông báo, âm lượng, sạc pin</figcaption></figure>
+        <figure class="mshot"><img src="images/app/mig-bang.png" width="605" height="536" alt="Bảng mở rộng của mig, tab Chính: giờ, ngày, bài đang phát kèm ảnh bìa, lời bài hát chạy theo nhạc, thanh tiến độ và nút điều khiển nhạc" loading="lazy" decoding="async"><figcaption>Bấm vào: nhạc và lời bài hát</figcaption></figure>
+        <figure class="mshot"><img src="images/app/mig-dieukhien.png" width="605" height="536" alt="Tab Điều khiển nhanh của mig: âm lượng, độ sáng, tắt mic, chế độ tối, chụp và quay màn hình, chuyển sang taskbar, hẹn giờ Pomodoro" loading="lazy" decoding="async"><figcaption>Điều khiển nhanh</figcaption></figure>
+      </div>
+<style>
+.mshots{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0 1rem}
+.mshot{margin:0;flex:1 1 280px;max-width:400px;cursor:zoom-in}
+.mshot img{display:block;width:100%;height:auto;border-radius:1.1rem;border:1px solid var(--line);background:#1c1830}
+.mshot figcaption{margin-top:.5rem;font-size:.8rem;color:var(--muted);text-align:center}
+</style>
+      <div class="duo rv">
+        <div class="panel">
+          <div class="head"><i></i><i></i><i></i><span>mig · Windows</span></div>
+          <div class="bd">
+            <p class="mini"><i data-ic="sparkle"></i>Làm được gì</p>
+            <ul class="kv">
+              <li><span><i data-ic="music"></i>Nhạc</span><b>điều khiển, lời bài hát chạy theo</b></li>
+              <li><span><i data-ic="grid"></i>Bảng mở rộng</span><b>8 tab tiện ích</b></li>
+              <li><span><i data-ic="monitor"></i>Vị trí</span><b>mép trên hoặc nằm trong taskbar</b></li>
+              <li><span><i data-ic="gamepad"></i>Khi chơi game</span><b>tự ẩn</b></li>
+            </ul>
+            <div class="cta"><a class="btn" href="https://github.com/nameisminh/mig/releases/latest/download/mig-Setup.exe" download>Tải bản thử <svg class="bi out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn line" href="https://github.com/nameisminh/mig" target="_blank" rel="noopener">Mã nguồn <svg class="bi out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="head"><i></i><i></i><i></i><span>mig · Kỹ thuật</span></div>
+          <div class="bd">
+            <ul class="kv">
+              <li><span><i data-ic="code"></i>Viết bằng</span><b>Rust, vẽ bằng CPU</b></li>
+              <li><span><i data-ic="pulse"></i>Nhẹ máy</span><b>khoảng 40 MB RAM</b></li>
+              <li><span><i data-ic="monitor"></i>Hệ điều hành</span><b>Windows 10, 11 (64-bit)</b></li>
+              <li><span><i data-ic="plug"></i>Cập nhật</span><b>tự báo khi có bản mới</b></li>
+            </ul>
+            <p class="note">Ghi chú: bản alpha nên có thể còn lỗi. Gặp lỗi thì mở Issue trên GitHub kèm ảnh chụp màn hình.</p>
+            <p class="note">File cài chưa ký số nên Windows có thể cảnh báo. Bấm More info → Run anyway.</p>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 <style>
@@ -8750,7 +8794,7 @@ addEventListener('load',function(){(window.requestIdleCallback||function(f){setT
       grp=[];lb.classList.remove('multi');prev=b;li.src=m.dataset.gif||m.src;lc.textContent='';lb.hidden=false;document.body.style.overflow='hidden';
     });
     /* bấm vào ảnh (ảnh LoL, ảnh của tôi, "Vài tấm ảnh", ảnh ở trang chi tiết) thì xem lớn ngay tại trang, không nhảy link */
-    var ZSEL='.shot,.gallery .ph,.g3d .ph,.avf .me,.detail .ph,.log .lgph,.gbn';
+    var ZSEL='.shot,.mshot,.gallery .ph,.g3d .ph,.avf .me,.detail .ph,.log .lgph,.gbn';
     function zoomable(){document.querySelectorAll(ZSEL).forEach(function(el){
       if(el.__z||!el.querySelector('img'))return;el.__z=1;
       if(el.closest('.g3d'))return; /* ảnh 3D: bàn phím điều khiển ở khung, không biến từng ảnh thành 1 điểm Tab */
@@ -8844,7 +8888,9 @@ addEventListener('load',function(){(window.requestIdleCallback||function(f){setT
       h+='</div><div class="pacts">';
       others.forEach(function(a){
         var K={0:'Đang chơi',1:'Đang phát trực tiếp',2:'Đang nghe',3:'Đang xem',5:'Đang thi đấu'}[a.type]||'Đang chơi',I={0:'gamepad',1:'radio',2:'music',3:'film',5:'trophy'}[a.type]||'gamepad';
-        h+=card(I,asset(a),K,a.name,(a.details?'<p>'+esc(a.details)+'</p>':'')+(a.state?'<p>'+esc(a.state)+'</p>':''),(a.timestamps&&a.timestamps.start?'<p class="el" data-s="'+a.timestamps.start+'"></p>':''));
+        /* có cả thời điểm bắt đầu và kết thúc (YouTube Music qua PreMiD hay app desktop) thì hiện thanh tiến trình như Spotify */
+        var ts=a.timestamps||{},ex=ts.start&&ts.end?'<div class="sbar"><i data-s="'+ts.start+'" data-e="'+ts.end+'"></i></div>':ts.start?'<p class="el" data-s="'+ts.start+'"></p>':'';
+        h+=card(I,asset(a),K,a.name,(a.details?'<p>'+esc(a.details)+'</p>':'')+(a.state?'<p>'+esc(a.state)+'</p>':''),ex);
       });
       if(sp)h+=card('music',sp.album_art_url,'Đang nghe Spotify',sp.song,'<p>'+esc(sp.artist)+'</p>',sp.timestamps?'<div class="sbar"><i data-s="'+sp.timestamps.start+'" data-e="'+sp.timestamps.end+'"></i></div>':'');
       if(!others.length&&!sp)h+=card('pulse','','Ngay lúc này',st==='offline'?STL.offline:'Không làm gì cả','');
