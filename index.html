@@ -5041,17 +5041,19 @@ setInterval(function(){if(!document.hidden&&tab==='hd')tick()},1000);
       <div class="rv" style="margin-top:4.5rem">
         <p class="eyebrow ei"><i data-ic="code"></i><span>Dự án · Đang phát triển</span></p>
         <h2>mig</h2>
-        <p class="lead">"Dynamic Island" kiểu iPhone cho Windows. Một viên thuốc đen ở mép trên màn hình: hiện nhạc đang phát kèm lời bài hát, tự giãn ra khi chỉnh âm lượng, cắm sạc hay có thông báo, bấm vào thì mở bảng thời tiết, lịch sử clipboard, kệ file và điều khiển nhanh. Đang ở bản thử nghiệm (alpha), tôi vẫn ra bản mới thường xuyên.</p>
+        <p class="lead">"Dynamic Island" kiểu iPhone cho Windows. Một viên thuốc đen ở mép trên màn hình: hiện nhạc đang phát kèm lời bài hát chạy kiểu karaoke, tự giãn ra khi chỉnh âm lượng, có thông báo hay đang tải file. Bấm vào là mở bảng: trình phát nhạc, thời tiết, widget, clipboard, kệ file, chụp và quay màn hình, copy chữ trên màn hình, dịch nhanh, và dùng điện thoại làm chuột từ xa. Đang ở bản thử nghiệm (alpha), tôi ra bản mới gần như mỗi ngày.</p>
       </div>
       <div class="mshots rv">
-        <figure class="mshot"><img src="images/app/mig-hoatdong.png" width="583" height="555" alt="Viên thuốc của mig ở mép trên màn hình trong các trạng thái: đôi mắt và đồng hồ lúc nghỉ, lời bài hát đang phát, thông báo Discord, chỉnh âm lượng, đang sạc pin, đổi sang tai nghe" loading="lazy" decoding="async"><figcaption>Tự giãn ra khi có nhạc, thông báo, âm lượng, sạc pin</figcaption></figure>
-        <figure class="mshot"><img src="images/app/mig-bang.png" width="605" height="536" alt="Bảng mở rộng của mig, tab Chính: giờ, ngày, bài đang phát kèm ảnh bìa, lời bài hát chạy theo nhạc, thanh tiến độ và nút điều khiển nhạc" loading="lazy" decoding="async"><figcaption>Bấm vào: nhạc và lời bài hát</figcaption></figure>
-        <figure class="mshot"><img src="images/app/mig-dieukhien.png" width="605" height="536" alt="Tab Điều khiển nhanh của mig: âm lượng, độ sáng, tắt mic, chế độ tối, chụp và quay màn hình, chuyển sang taskbar, hẹn giờ Pomodoro" loading="lazy" decoding="async"><figcaption>Điều khiển nhanh</figcaption></figure>
+        <figure class="mshot wide"><img src="images/app/mig-bang.png" width="734" height="493" alt="Bảng mở rộng của mig, trang Chính: trình phát nhạc có ảnh bìa và nút điều khiển, 8 ô công cụ (chụp vùng, cả màn hình, chữ từ màn hình, mã QR, lấy màu, chữ trơn, quay màn hình, hỏi nhanh), hàng app ghim và đồng hồ" loading="lazy" decoding="async"><figcaption>Bấm vào: trình phát nhạc, công cụ và app ghim</figcaption></figure>
+        <figure class="mshot"><img src="images/app/mig-hoatdong.png" width="520" height="453" alt="Viên thuốc của mig trong các trạng thái: bài đang phát, thông báo Discord, chỉnh âm lượng, đang sạc pin, đổi sang tai nghe, đổi kiểu gõ MingKey" loading="lazy" decoding="async"><figcaption>Tự giãn ra khi có nhạc, thông báo, âm lượng, sạc pin</figcaption></figure>
+        <figure class="mshot"><img src="images/app/mig-dieukhien.png" width="542" height="487" alt="Tab Điều khiển của mig: thanh âm lượng và độ sáng, mic, chế độ tối, chụp, quay, ghi âm, copy chữ, Wi-Fi, Bluetooth, chế độ nguồn" loading="lazy" decoding="async"><figcaption>Điều khiển nhanh kiểu điện thoại</figcaption></figure>
+        <figure class="mshot"><img src="images/app/mig-widget.png" width="542" height="487" alt="Tab Widget của mig: CPU, RAM, GPU, mạng, đếm ngược ngày, giờ thế giới, ghi chú và thiết bị Bluetooth" loading="lazy" decoding="async"><figcaption>Widget: máy tính, giờ thế giới, đếm ngược</figcaption></figure>
       </div>
 <style>
 .mshots{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1.5rem 0 1rem}
 .mshot{margin:0;flex:1 1 280px;max-width:400px;cursor:zoom-in}
 .mshot img{display:block;width:100%;height:auto;border-radius:1.1rem;border:1px solid var(--line);background:#1c1830}
+.mshot.wide{flex-basis:100%;max-width:640px}
 .mshot figcaption{margin-top:.5rem;font-size:.8rem;color:var(--muted);text-align:center}
 </style>
       <div class="duo rv">
@@ -5060,9 +5062,11 @@ setInterval(function(){if(!document.hidden&&tab==='hd')tick()},1000);
           <div class="bd">
             <p class="mini"><i data-ic="sparkle"></i>Làm được gì</p>
             <ul class="kv">
-              <li><span><i data-ic="music"></i>Nhạc</span><b>điều khiển, lời bài hát chạy theo</b></li>
-              <li><span><i data-ic="grid"></i>Bảng mở rộng</span><b>8 tab tiện ích</b></li>
-              <li><span><i data-ic="monitor"></i>Vị trí</span><b>mép trên hoặc nằm trong taskbar</b></li>
+              <li><span><i data-ic="music"></i>Nhạc</span><b>lời karaoke, hiệu ứng theo nhịp</b></li>
+              <li><span><i data-ic="grid"></i>Tiện ích</span><b>widget, ghi âm, copy chữ, dịch</b></li>
+              <li><span><i data-ic="image"></i>Chuyển file</span><b>ảnh, PDF, video, nhạc</b></li>
+              <li><span><i data-ic="plug"></i>Điện thoại</span><b>làm chuột, gửi file qua lại</b></li>
+              <li><span><i data-ic="sparkle"></i>Giao diện</span><b>6 chủ đề màu, 4 kiểu dáng</b></li>
               <li><span><i data-ic="gamepad"></i>Khi chơi game</span><b>tự ẩn</b></li>
             </ul>
             <div class="cta"><a class="btn" href="https://github.com/nameisminh/mig/releases/latest/download/mig-Setup.exe" download>Tải bản thử <svg class="bi out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a><a class="btn line" href="https://github.com/nameisminh/mig" target="_blank" rel="noopener">Mã nguồn <svg class="bi out" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
@@ -5074,10 +5078,15 @@ setInterval(function(){if(!document.hidden&&tab==='hd')tick()},1000);
             <ul class="kv">
               <li><span><i data-ic="code"></i>Viết bằng</span><b>Rust, vẽ bằng CPU</b></li>
               <li><span><i data-ic="pulse"></i>Nhẹ máy</span><b>khoảng 40 MB RAM</b></li>
-              <li><span><i data-ic="monitor"></i>Hệ điều hành</span><b>Windows 10, 11 (64-bit)</b></li>
-              <li><span><i data-ic="plug"></i>Cập nhật</span><b>tự báo khi có bản mới</b></li>
+              <li><span><i data-ic="monitor"></i>Hệ điều hành</span><b>Windows 11 (64-bit)</b></li>
+              <li><span><i data-ic="translate"></i>Giao diện</span><b>Tiếng Việt, English</b></li>
+              <li><span><i data-ic="plug"></i>Cập nhật</span><b id="migver">tự báo khi có bản mới</b></li>
             </ul>
-            <p class="note">Ghi chú: bản alpha nên có thể còn lỗi. Gặp lỗi thì mở Issue trên GitHub kèm ảnh chụp màn hình.</p>
+            <script>/* hiện số bản mới nhất của mig từ GitHub, lưu 30 phút (GitHub chỉ cho 60 lần hỏi/giờ mỗi máy) */
+            (function(){var b=document.getElementById('migver'),K='migrel',c=null;if(!b)return;function put(v){if(v)b.textContent='bản '+v+' · tự báo bản mới'}
+            try{c=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}if(c)put(c.v);if((c&&Date.now()-c.at<18e5)||!window.fetch)return;
+            fetch('https://api.github.com/repos/nameisminh/mig/releases/latest').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(!j.tag_name)return;put(j.tag_name);try{localStorage.setItem(K,JSON.stringify({v:j.tag_name,at:Date.now()}))}catch(e){}}).catch(function(){})})();</script>
+            <p class="note">Ghi chú: hiện chỉ hỗ trợ Windows 11, Windows 10 chưa được thử. Bản alpha nên có thể còn lỗi, gặp lỗi thì mở Issue trên GitHub kèm ảnh chụp màn hình.</p>
             <p class="note">File cài chưa ký số nên Windows có thể cảnh báo. Bấm More info → Run anyway.</p>
           </div>
         </div>
