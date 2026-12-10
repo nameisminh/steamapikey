@@ -157,11 +157,13 @@ var KX,KY=228,KW,KH,U,keys=[],keyMap={};
  Row();Add(1.75,'Caps',[0x14]);'ASDFGHJKL'.split('').forEach(function(ch){Add(1,ch,[ch.charCodeAt(0)])});Add(1,';',[0xBA,0xDE]);Add(1.25,'Enter',[0x0D],1);
  Row();Add(2,'Shift',[0xA0,0x10]);'ZXCVBNM'.split('').forEach(function(ch){Add(1,ch,[ch.charCodeAt(0)])});Add(1.5,',',[0xBC,0xBE,0xBF,0x6E,0x6F,0x6A]);Add(2.5,'Shift',[0xA1]);
  Row();Add(1.5,'Ctrl',[0xA2,0x11]);Add(1,'Win',[0x5B,0x5C]);Add(1.25,'Alt',[0xA4,0x12]);Add(5.5,'Space',[0x20]);Add(1.25,'Alt',[0xA5]);Add(1.25,'Ctrl',[0xA3,0x5D]);Add(1.25,'←',[0x25,0x26,0x27,0x28,0x2D,0x24,0x23,0x21,0x22],2)})();
-var MOUSE_X=38,MOUSE_Y=268,CLICK_L=C('5AB4FF'),CLICK_R=C('FF7A8A'),CAT_Y=KY+16;
+/* chuột nằm bên phải bàn phím, dây chạy lên trên */
+var MOUSE_X=262,MOUSE_Y=268,CLICK_L=C('5AB4FF'),CLICK_R=C('FF7A8A'),CAT_Y=KY+16;
 
 function paintKeyboard(kb,tt){
- if(kb.glow===1)for(var i=0;i<16;i++){var f=i/15,x=KX+4+f*(KW-8),gc=hsv(f*.8+tt*.15,.75,1);
-  for(var q=0;q<3;q++){var rw=30-q*8,rh=18-q*5;fillEll(A(gc,18+q*14),x-rw/2,KY+KH-rh/2+1,rw,rh)}}
+ /* đèn gầm RGB: 3 dải elip tô gradient cầu vồng (trước đây là 48 elip riêng mỗi khung, làm tụt FPS) */
+ if(kb.glow===1){var gr=c.createLinearGradient(KX,0,KX+KW,0);for(var i=0;i<=6;i++){var gc=hsv(i/6*.8+tt*.15,.75,1);gr.addColorStop(i/6,'rgb('+gc[0]+','+gc[1]+','+gc[2]+')')}
+  c.save();c.fillStyle=gr;for(var q=0;q<3;q++){c.globalAlpha=(18+q*14)/255*1.6;var rh=18-q*5,inset=q*6;ell(KX-8+inset,KY+KH-rh/2+1,KW+16-inset*2,rh);c.fill()}c.restore()}
  for(i=3;i>=1;i--){rr(KX-i*.8,KY+2+i*.8,KW+i*1.6,KH,8+i);fill([0,0,0,16])}
  rr(KX,KY,KW,KH,8);c.fillStyle=vgrad(KY,KY+KH,tint(kb.body,.12),shade(kb.body,.8));c.fill();
  rr(KX+2.5,KY+2,KW-5,KH-6,6);fill(kb.plate);
@@ -175,9 +177,10 @@ function paintKeyboard(kb,tt){
   if(k.glow<=0){rr(k.x,k.y,k.w,k.h-k.h*.15,k.r);fill(top);line(hi,.8,k.x+1.8,k.y+.9,k.x+k.w-1.8,k.y+.9)}
   else{rr(k.x,k.y+k.glow*1.3,k.w,k.h-1.2,2.2);fill(lerp(top,press,k.glow))}})}
 
+function mRect(kb){return kb.mshape===2?[254,252,17,31]:[252,254,20,28]}
 function paintMouse(kb,cL,cR,tt){
- var r=kb.mshape===2?[29,252,17,31]:[28,254,20,28],shc=shade(kb.mouse,lum(kb.mouse)<.3?.5:.8),bx=r[0]+r[2]/2,by=r[1]+r[3]-2;
- bez([[bx,by],[bx+1,by+8],[bx-6,by+10],[bx-4,by+20]]);stroke(C('6E6E78'),1.8,'round');
+ var r=mRect(kb),shc=shade(kb.mouse,lum(kb.mouse)<.3?.5:.8),bx=r[0]+r[2]/2,by=r[1]+2;
+ bez([[bx,by],[bx-1,by-8],[bx+6,by-10],[bx+4,by-22]]);stroke(C('6E6E78'),1.8,'round');
  fillEll([0,0,0,40],r[0]-1,r[1]+r[3]-3,r[2]+2,6);
  ell(r[0],r[1]+1.5,r[2],r[3]);fill(shc);
  ell(r[0],r[1],r[2],r[3]);c.fillStyle=vgrad(r[1]-1,r[1]+r[3]+1,tint(kb.mouse,.15),kb.mouse);c.fill();
@@ -238,11 +241,11 @@ function onKey(e){
 
 /* ---------- toạ độ: khung nhìn cắt quanh bàn phím ---------- */
 var VX=14,VY=150,VW=272,VH=154,W=0,H=0,sc=1,dpr=1;
-function size(){var w=cv.clientWidth;if(!w)return;dpr=Math.min(devicePixelRatio||1,2);W=w;H=w*VH/VW;cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);sc=W/VW}
+function size(){var w=cv.clientWidth;if(!w)return;dpr=Math.min(devicePixelRatio||1,1.5);W=w;H=w*VH/VW;cv.style.height=H+'px';cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);sc=W/VW}
 function toScene(ev){var r=cv.getBoundingClientRect();return[(ev.clientX-r.left)/sc+VX,(ev.clientY-r.top)/sc+VY]}
 function keyAt(p){for(var i=0;i<keys.length;i++){var k=keys[i];if(p[0]>=k.x-.75&&p[0]<=k.x+k.w+.75&&p[1]>=k.y-1&&p[1]<=k.y+k.h+1.5)return k}return null}
 function onCat(p){var h=headAt(catX,CAT_Y,facing);return Math.abs(p[0]-h[0])<24&&p[1]>h[1]-22&&p[1]<CAT_Y+4||Math.abs(p[0]-(catX-facing*-11))<26&&p[1]>CAT_Y-28&&p[1]<CAT_Y+3}
-function onMouse(p){var r=KBS[S.kb].mshape===2?[29,252,17,31]:[28,254,20,28];return p[0]>r[0]+mdx-3&&p[0]<r[0]+r[2]+mdx+3&&p[1]>r[1]+mdy-3&&p[1]<r[1]+r[3]+mdy+3}
+function onMouse(p){var r=mRect(KBS[S.kb]);return p[0]>r[0]+mdx-3&&p[0]<r[0]+r[2]+mdx+3&&p[1]>r[1]+mdy-3&&p[1]<r[1]+r[3]+mdy+3}
 
 cv.addEventListener('pointermove',function(e){var p=toScene(e);
  lookX=cl((p[0]-catX)/12,-4,4);lookY=cl((p[1]-(CAT_Y-20))/12,-4,4);
@@ -284,9 +287,9 @@ function step(dt){
  var d=target-catX;walking=Math.abs(d)>.6;
  if(walking){catX+=Math.sign(d)*Math.min(Math.abs(d),dt*(90+Math.abs(d)*6));walk+=dt*4.5;
   if(Math.random()<dt/.06){var foot=world(catX,CAT_Y,facing,26,-1);fx.push({k:0,x:foot[0],y:foot[1],life:.45,age:0,vx:-Math.sign(d)*(14+Math.random()*16),vy:-6-Math.random()*10,size:3+Math.random()*2,col:C('D9DCE4')})}}
- var usingMouse=t-mouseT<.9&&t-keyT>.4&&!sleeping(),seat=KX+2,mx=MOUSE_X+mdx;
- if(S.ms===0){ /* thò chân: chạy ra mép trái gần chuột, quay mặt về chuột */
-  if(usingMouse&&tapT<=0){target=seat;if(!walking)facing=-1}
+ var usingMouse=t-mouseT<.9&&t-keyT>.4&&!sleeping(),seat=KX+KW-2,mx=MOUSE_X+mdx;
+ if(S.ms===0){ /* thò chân: chạy ra mép phải gần chuột, quay mặt về chuột */
+  if(usingMouse&&tapT<=0){target=seat;if(!walking)facing=1}
   var pg=usingMouse&&!walking&&tapT<=0&&Math.abs(catX-seat)<1?1:0;
   pawK=pg>pawK?Math.min(1,pawK+dt*6):Math.max(0,pawK-dt*5);tailK=Math.max(0,tailK-dt*3)}
  else{ /* vươn đuôi: nằm yên, quay lưng về phía chuột và duỗi đuôi tới */
@@ -330,7 +333,11 @@ function draw(){
   c.save();c.translate(hd[0]+12+ph*22,hd[1]-6-ph*36);c.scale(.6+ph*.7,.6+ph*.7);c.font='700 13px "Segoe UI",system-ui,sans-serif';c.textAlign='left';c.textBaseline='top';
   c.fillStyle=css(A(C('7C8CE6'),210*al));c.fillText('z',0,0);c.restore()}
 }
-function frame(ts){raf=0;if(!vis)return;var dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;step(dt);draw();raf=requestAnimationFrame(frame)}
+/* không ai đụng vào hơn 3 giây (chỉ có mèo thở, chớp mắt, tự gõ) thì vẽ khoảng 30 khung/giây thay vì theo tần số màn hình */
+function frame(ts){raf=0;if(!vis)return;
+ var calm=t-lastIn>3&&!walking&&!fx.length&&!hearts.length&&document.activeElement!==box;
+ if(calm&&last&&ts-last<30){raf=requestAnimationFrame(frame);return}
+ var dt=last?Math.min(.05,(ts-last)/1000):.016;last=ts;step(dt);draw();raf=requestAnimationFrame(frame)}
 size();addEventListener('resize',function(){size();if(!raf)draw()});
 /* khung đổi rộng mà cửa sổ không đổi (font tải xong, thanh bên mở…) thì vẽ lại đúng cỡ */
 try{new ResizeObserver(function(){if(Math.abs(cv.clientWidth-W)>.5){size();if(!raf)draw()}}).observe(cv)}catch(e){}
