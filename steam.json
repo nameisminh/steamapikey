@@ -1,28 +1,18 @@
 {
-  "updated": "2026-12-15T09:14:44.552Z",
+  "updated": "2026-12-16T05:26:44.188Z",
   "name": "ming",
   "avatar": "https://avatars.steamstatic.com/7d8c1937b7bf439198974eae0be807f4ea8cc2ac_full.jpg",
   "url": "https://steamcommunity.com/profiles/76561199474355109/",
   "level": 12,
   "games": 109,
-  "badges": 7,
+  "badges": 8,
   "achievements": 6468,
-  "hours2w": 173.6,
+  "hours2w": 173.4,
   "recent": [
     {
       "n": "ShareX",
-      "h": 2290.4,
+      "h": 2301.7,
       "id": 400040
-    },
-    {
-      "n": "Spacewar",
-      "h": 235.6,
-      "id": 480
-    },
-    {
-      "n": "ELDEN RING",
-      "h": 8.8,
-      "id": 1245620
     }
   ]
 }
