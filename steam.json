@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T22:39:51.738Z",
+  "updated": "2026-12-23T04:14:43.247Z",
   "name": "ming",
   "avatar": "https://avatars.steamstatic.com/7d8c1937b7bf439198974eae0be807f4ea8cc2ac_full.jpg",
   "url": "https://steamcommunity.com/profiles/76561199474355109/",
@@ -7,17 +7,22 @@
   "games": 109,
   "badges": 8,
   "achievements": 6468,
-  "hours2w": 248.1,
+  "hours2w": 251.4,
   "recent": [
     {
       "n": "ShareX",
-      "h": 2402,
+      "h": 2406,
       "id": 400040
     },
     {
       "n": "Path of Exile 2",
-      "h": 49.1,
+      "h": 50.1,
       "id": 2694490
+    },
+    {
+      "n": "Sword Master Story",
+      "h": 0.2,
+      "id": 4239590
     }
   ]
 }
