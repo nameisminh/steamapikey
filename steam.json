@@ -1,17 +1,17 @@
 {
-  "updated": "2026-12-25T22:20:46.534Z",
+  "updated": "2026-12-26T03:59:18.289Z",
   "name": "ming",
   "avatar": "https://avatars.steamstatic.com/7d8c1937b7bf439198974eae0be807f4ea8cc2ac_full.jpg",
   "url": "https://steamcommunity.com/profiles/76561199474355109/",
   "level": 12,
-  "games": 109,
+  "games": 110,
   "badges": 8,
   "achievements": 6468,
-  "hours2w": 282.7,
+  "hours2w": 286.8,
   "recent": [
     {
       "n": "ShareX",
-      "h": 2464.5,
+      "h": 2470,
       "id": 400040
     },
     {
@@ -20,14 +20,14 @@
       "id": 2694490
     },
     {
+      "n": "Wuthering Waves",
+      "h": 2.4,
+      "id": 3513350
+    },
+    {
       "n": "Sword Master Story",
       "h": 0.3,
       "id": 4239590
-    },
-    {
-      "n": "Wuthering Waves",
-      "h": 0,
-      "id": 3513350
     }
   ]
 }
