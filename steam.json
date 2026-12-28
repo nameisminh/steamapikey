@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T04:04:44.804Z",
+  "updated": "2026-12-28T15:15:06.299Z",
   "name": "ming",
   "avatar": "https://avatars.steamstatic.com/7d8c1937b7bf439198974eae0be807f4ea8cc2ac_full.jpg",
   "url": "https://steamcommunity.com/profiles/76561199474355109/",
@@ -7,22 +7,27 @@
   "games": 110,
   "badges": 8,
   "achievements": 6468,
-  "hours2w": 306.9,
+  "hours2w": 310.9,
   "recent": [
     {
       "n": "ShareX",
-      "h": 2510.9,
+      "h": 2521.9,
       "id": 400040
     },
     {
       "n": "Path of Exile 2",
-      "h": 65.7,
+      "h": 69,
       "id": 2694490
     },
     {
       "n": "Wuthering Waves",
       "h": 2.4,
       "id": 3513350
+    },
+    {
+      "n": "Terraria",
+      "h": 38.8,
+      "id": 105600
     },
     {
       "n": "Sword Master Story",
